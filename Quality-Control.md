@@ -1,3 +1,4 @@
+# Introduction
 Audio and Moving Image quality control (QC) processes are conducted to ensure that preservation and access deliverables meet our technical specifications and metadata requirements and adhere to best practices for handling and digitization of NYPL’s audiovisual collections.
 
 Our QC workflow is currently comprised of the following processes:
