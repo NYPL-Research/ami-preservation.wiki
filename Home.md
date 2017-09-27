@@ -8,5 +8,5 @@ This wiki contains handbooks and step-by-step instructions for carrying out PAMI
 * [In-House Digitization](NYPL-AMI-Lab)
 * [Contract Digitization](Contract-Digitization)
 * [Quality Control](Quality-Control)
-  * In-house deliverables](Inhouse-QC)
+  * [In-house deliverables](Inhouse-QC)
   * [Vendor deliverables](Vendor-project-QC)
