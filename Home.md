@@ -4,7 +4,7 @@ This wiki contains handbooks and step-by-step instructions for carrying out PAMI
 
 * [Project Administration](Project-Administration)
   * [Project initiation]
-  ** [Project close-out & reporting]
+  * [Project close-out & reporting]
 * [In-House Digitization](NYPL-AMI-Lab)
 * [Contract Digitization](Contract-Digitization)
 * [Quality Control](Quality-Control)
