@@ -40,7 +40,7 @@
 
 ### Github Repos
 
-**[ami-metadata](https://github.com/NYPL/ami-metadata)**
+#### **[ami-metadata](https://github.com/NYPL/ami-metadata)**
 * Dependencies:
    * Npm & ajv:
      ```
@@ -52,7 +52,7 @@
      ```
 * For json schema validation & development. See usage instructions on GitHub.
 
-**[ami-tools](https://github.com/NYPL/ami-tools)**
+#### **[ami-tools](https://github.com/NYPL/ami-tools)**
    _Many different scripts, mostly for bagit-related repair & validation tasks_
    * `pip3 install .` (Be sure to include the ".")
    This should automatically install the following dependencies (but here they are just in case):
@@ -66,7 +66,7 @@
       * `cd ami-tools`
       * `path/to/survey_drive.py -d path/to/Volume -o path/to/location_for_Reports`
 
-**Media-ingest-json-bag-parser**
+#### **Media-ingest-json-bag-parser**
    (Copied from Stephen)
    1. Download cli branch of git repo from
       `git clone` https://github.com/NYPL/media-ingest-json-bag-parser/tree/cli
