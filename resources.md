@@ -116,3 +116,46 @@
       ruby cli.rb -d /path/to/directory/of/bags
       ```
    1. Output will show in Terminal & Logs are automatically saved in: `/path/to/media-ingest-json-bag-parser/logs`
+
+#### **make_bags.sh**
+
+   For making a lot of directories into bags overnight.
+
+   * https://github.com/genfhk/ghk-sandbox/tree/master/make_bags
+   * Usage:
+      * `cd path/to/dir/of/bags`
+      * `/path/to/script (enter)`
+   * _Note: Be sure to update the log-drop location in this script for your own machine, or it won’t work (until new version merged in ami-tools repo)._
+
+#### **check_mediainfo.py**
+   * Usage:
+
+      ```
+      python3 /path/to/check_mediainfo.py -d /path/to/dir/with/bags -f _filename.mp4
+      ```
+   * Currently this script is set to check files that have fewer than 2 audio channels (as reported by mediainfo), but this may be changed, enhanced for other fields / values, etc.
+
+#### **repair_bag.py / Fix_baginfo.py**
+
+   Use Case: Adding metadata file to a single Bag and repairing the manifests
+
+   1. Add completed metadata file to the bag in the appropriate directory
+   1. *Optional*
+
+      ```
+      Python3 path/to/repair_bags.py -b /path/to/bag --deletefiles
+      ```
+   1.  (this will delete the .DS_Store 's)
+   1. Run `repair_bags.py`:
+
+      ```
+      Python3 path/to/repair_bags.py -b /path/to/bag --addfiles
+      ```
+
+      (this will update the manifest with any new files)
+   1. Check if bag is complete using bagger or `validate_bags.py` (only checks bag ‘completeness’  - not checksum validation, but theoretically should be good enough):
+
+      ```
+      Python3 path/to/validate_ami_bags.py -b /path/to/bag
+      ```
+   *Note: The above scripts can be used for checking directories of bags or single bags, by using `-d` for directories and specifying the parent directory containing the bags, or `-b` for bag and specifying just the bag directory.*
