@@ -159,3 +159,44 @@
       Python3 path/to/validate_ami_bags.py -b /path/to/bag
       ```
    *Note: The above scripts can be used for checking directories of bags or single bags, by using `-d` for directories and specifying the parent directory containing the bags, or `-b` for bag and specifying just the bag directory.*
+
+### ffmpeg
+
+#### **Audio**
+
+   * In-house Audio Edit Master > AWS Audio Edit Master / Service Copy (audio as mp4):
+     * *[individual file version]*:
+       ```
+       ffmpeg -i path/to/input_em.wav -c:a aac -b:a 128k -dither_method rectangular -ar 44100 path/to/name-of-output_em.mp4
+       ```
+
+     * *[directory of files version]*:
+       ```
+       for file in *wav ; do ffmpeg -i "$file" -c:a aac -b:a 128k -dither_method rectangular -ar 44100 "${file%.*}_sc.mp4" ; done
+       ```
+
+#### **Video**
+
+   For converting Quicktime/Uncompressed to MKV/FFV1:
+
+   * **NTSC**
+       ```
+       ffmpeg -vsync 0 -i input_file -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bb -vf setfield=bff,setdar=4/3 -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -c:a copy output_file.mkv
+       ```
+
+   * **PAL**
+       ```
+       ffmpeg -vsync 0 -i input_file -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=tff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg  -c:a copy output_file.mkv
+       ```
+
+### Mediaconch
+   * The Mediaconch GUI should be downloaded for checking individual files and for general purposes.
+
+#### Mediaconch Command-line
+
+   | Media Type | File Role | Commands |
+   |------------|:---------:|:---------|
+   | Video | PM | <ul> <li> `cd /Volume/DRIVEID/` </ul> </li> <ul> <li> `find ./ -name "*.mkv" -exec mediaconch -p path/to/video_PM_policy.xml "{}" \; > /path/to/ICC/DRIVEID_Medicaconch_PMs.csv` </ul> </li> |
+   | Video | SC | <ul> <li> `cd /Volume/DRIVEID/` </ul> </li> <ul> <li> `find ./ -name "*.mp4" -exec mediaconch -p path/to/video_SC_policy.xml "{}" \; > path/to/ICC/DRIVEID_Medicaconch_SCs.csv` </ul> </li> |
+   | Audio | PM | <ul> <li> `cd /Volume/DRIVEID/` </ul> </li> <ul> <li> `find ./ -name "*_pm.wav" -exec mediaconch -p path/to/audio_PM_policy.xml "{}" \; > path/to/ICC/DRIVEID_Medicaconch_PMs.csv` </ul> </li> |
+   | Audio | EM | <ul> <li> `cd /Volume/DRIVEID/` </ul> </li> <ul> <li> `find ./ -name "*_em.wav" -exec mediaconch -p path/to/audio_EM_policy.xml "{}" \; > path/to/ICC/DRIVEID_Medicaconch_EMs.csv` </ul> </li> |
