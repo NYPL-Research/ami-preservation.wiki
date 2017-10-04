@@ -1,6 +1,6 @@
 # Resources
 
-# Packages and Software
+## Packages and Software
 
 ##### NOTE: Be aware of where on your computer you are installing scripts. If you are not familiar with command line tools and usage, ask for help.
 
