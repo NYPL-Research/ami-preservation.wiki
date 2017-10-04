@@ -195,3 +195,19 @@ The most important thing about doing QC.
   - _Alternatively, give the drive back to the MPA / Asst. Mgr. or leave it on their desk and send an email._
 
 [QC complete! - if there are failures, all failures in an entire shipment will be combined and sent as a single email; report them to the MPA]
+
+## In-House Deliverables
+
+### Audio
+
+[copy existing steps from Audio documentation]
+
+### Video
+
+[ditto]
+
+## Tools & Commands
+
+### Tools
+
+See [PAMI Tools List ](https://docs.google.com/a/nypl.org/document/d/12RUhtvKYv66v8yKCKtEvqAIIXSGPqs6HqaXaQNB6aoU/edit?usp=sharing)for descriptions, usage, and installation instructions
