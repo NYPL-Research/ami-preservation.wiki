@@ -1,0 +1,444 @@
+# Resources
+
+## Packages and Software
+
+##### NOTE: Be aware of where on your computer you are installing scripts. If you are not familiar with command line tools and usage, ask for help.
+
+* Download Microsoft Office / Open Office
+* Applications:
+   * Atom
+   * Firefox
+   * Chrome
+   * [Homebrew](https://brew.sh/)
+
+* MediaInfo:
+   ```
+   brew install mediainfo
+   ```
+* Git:
+   ```
+   brew install git
+   ```
+* ffmpeg - install with flags listed below:
+   ```
+   brew install ffmpeg --with-sdl2 --with-freetype --with-openjpeg --with-x265 --with-rubberband --with-tesseract
+   ```
+   * Good instructions on Reto Kramer's [website.](https://avpres.net/FFmpeg/)
+
+* Pip:
+   * First, check that you have pip installed:
+      ```
+      pip --version
+      ```
+   * If you get a version number, you can install bagit python (skip the pip instructions below and move on to installing bagit). If you get a message that pip isn’t installed, install pip:
+      * Go to https://pip.pypa.io/en/stable/installing/
+      * Click on the hyperlinked “get-pip.py”.
+      * A tab should open that looks like a text file – save the page (Command-S) to a specific place on your computer (Desktop / Downloads / Home folder etc.).
+      * In Terminal, `cd` into the directory where you downloaded the script.
+      * Run the script:
+        ```
+        python path/to/get-pip.py
+        ```
+      * Pip should now be installed.
+
+* Python 2.7.12 (for bagit) & python3 (for other things)
+   * Go to https://www.python.org/downloads/mac-osx/ and install Python 2.7.12.
+   * Then install:
+     ```
+     Brew install python3
+     ```
+   * Note: this also installs pip3, which you need in order to install python3 scripts below)
+
+* Bagit Python (install both)
+   ```
+   pip install bagit
+   ```
+   ```
+   pip3 install bagit
+   ```
+
+* Pymediainfo
+   ```
+   pip3 install pymediainfo
+   ```
+
+* Mediaconch & Mediaconch CLI
+   * Install the [Media Conch GUI](https://mediaarea.net/MediaConch/) then:
+      ```
+      brew install mediaconch
+      ```
+
+* QC Tools
+   * Go to https://bavc.org/preserve-media/preservation-tools
+   * QCtools reports / QCparse - not in use yet, but have been tested; are installed on c03 corner Mac
+      ```
+      brew install qcli
+      ```
+
+
+
+
+
+
+
+
+=======
+
+## Scripts and Repos
+
+### Github Repos
+
+#### **[ami-metadata](https://github.com/NYPL/ami-metadata)**
+* Dependencies:
+   * Npm & ajv:
+     ```
+     brew install npm
+     ```
+   * Then, in Terminal:
+     ```
+     npm install -g ajv-cli
+     ```
+* For json schema validation & development. See usage instructions on GitHub.
+
+#### **[ami-tools](https://github.com/NYPL/ami-tools)**
+   _Many different scripts, mostly for bagit-related repair & validation tasks_
+   * `pip3 install .` (Be sure to include the ".")
+   This should automatically install the following dependencies (but here they are just in case):
+      * `tqdm`
+      * `xlrd`
+      * `Openpyxl`
+   * `Survey_drive.py`
+   This will create a series of reports on a specified drive:
+      * Mount drive
+      * Open Terminal
+      * `cd ami-tools`
+      * `path/to/survey_drive.py -d path/to/Volume -o path/to/location_for_Reports`
+
+#### **Media-ingest-json-bag-parser**
+   (Copied from Stephen)
+   1. Download cli branch of git repo from
+      `git clone` https://github.com/NYPL/media-ingest-json-bag-parser/tree/cli
+   1. `cd` to repo
+
+      ```
+      cd media-ingest-json-bag-parser
+      ```
+   1. Checkout cli branch from repo
+
+      ```
+      git checkout cli
+      ```
+   1. Install ruby version manager
+
+      ```
+      \curl -sSL https://get.rvm.io | bash -s stable
+      ```
+   1. Install ruby version 2.3.1
+
+      ```
+      rvm install ruby-2.3.1
+      ```
+   1. Install bundler gem
+
+      ```
+      sudo gem install bundler
+      ```
+      (enter password)
+   1. Install Mysql
+
+      1. `Brew install mysql`
+      1. `gem install mysql2 -v '0.4.4'`
+   1. Install gems bundled into package
+
+      ```
+      bundle
+      ```
+   1. Install ajv into package
+
+      ```
+      npm install
+      ```
+   1. Run utility
+
+      ```
+      ruby cli.rb -d /path/to/directory/of/bags
+      ```
+   1. Output will show in Terminal & Logs are automatically saved in: `/path/to/media-ingest-json-bag-parser/logs`
+
+#### **make_bags.sh**
+
+   For making a lot of directories into bags overnight.
+
+   * https://github.com/genfhk/ghk-sandbox/tree/master/make_bags
+   * Usage:
+      * `cd path/to/dir/of/bags`
+      * `/path/to/script (enter)`
+   * _Note: Be sure to update the log-drop location in this script for your own machine, or it won’t work (until new version merged in ami-tools repo)._
+
+#### **check_mediainfo.py**
+   * Usage:
+
+      ```
+      python3 /path/to/check_mediainfo.py -d /path/to/dir/with/bags -f _filename.mp4
+      ```
+   * Currently this script is set to check files that have fewer than 2 audio channels (as reported by mediainfo), but this may be changed, enhanced for other fields / values, etc.
+
+#### **repair_bag.py / Fix_baginfo.py**
+
+   Use Case: Adding metadata file to a single Bag and repairing the manifests
+
+   1. Add completed metadata file to the bag in the appropriate directory
+   1. *Optional*
+
+      ```
+      Python3 path/to/repair_bags.py -b /path/to/bag --deletefiles
+      ```
+   1.  (this will delete the .DS_Store 's)
+   1. Run `repair_bags.py`:
+
+      ```
+      Python3 path/to/repair_bags.py -b /path/to/bag --addfiles
+      ```
+
+      (this will update the manifest with any new files)
+   1. Check if bag is complete using bagger or `validate_bags.py` (only checks bag ‘completeness’  - not checksum validation, but theoretically should be good enough):
+
+      ```
+      Python3 path/to/validate_ami_bags.py -b /path/to/bag
+      ```
+   *Note: The above scripts can be used for checking directories of bags or single bags, by using `-d` for directories and specifying the parent directory containing the bags, or `-b` for bag and specifying just the bag directory.*
+
+### ffmpeg
+
+#### **Audio**
+
+   * In-house Audio Edit Master > AWS Audio Edit Master / Service Copy (audio as mp4):
+     * *[individual file version]*:
+       ```
+       ffmpeg -i path/to/input_em.wav -c:a aac -b:a 128k -dither_method rectangular -ar 44100 path/to/name-of-output_em.mp4
+       ```
+
+     * *[directory of files version]*:
+       ```
+       for file in *wav ; do ffmpeg -i "$file" -c:a aac -b:a 128k -dither_method rectangular -ar 44100 "${file%.*}_sc.mp4" ; done
+       ```
+
+#### **Video**
+
+   For converting Quicktime/Uncompressed to MKV/FFV1:
+
+   * **NTSC**
+       ```
+       ffmpeg -vsync 0 -i input_file -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bb -vf setfield=bff,setdar=4/3 -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -c:a copy output_file.mkv
+       ```
+
+   * **PAL**
+       ```
+       ffmpeg -vsync 0 -i input_file -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=tff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg  -c:a copy output_file.mkv
+       ```
+
+### Mediaconch
+   * The Mediaconch GUI should be downloaded for checking individual files and for general purposes.
+
+#### Mediaconch Command-line
+
+   | Media Type | File Role | Commands |
+   |------------|:---------:|:---------|
+   | Video | PM | <ul> <li> `cd /Volume/DRIVEID/` </ul> </li> <ul> <li> `find ./ -name "*.mkv" -exec mediaconch -p path/to/video_PM_policy.xml "{}" \; > /path/to/ICC/DRIVEID_Medicaconch_PMs.csv` </ul> </li> |
+   | Video | SC | <ul> <li> `cd /Volume/DRIVEID/` </ul> </li> <ul> <li> `find ./ -name "*.mp4" -exec mediaconch -p path/to/video_SC_policy.xml "{}" \; > path/to/ICC/DRIVEID_Medicaconch_SCs.csv` </ul> </li> |
+   | Audio | PM | <ul> <li> `cd /Volume/DRIVEID/` </ul> </li> <ul> <li> `find ./ -name "*_pm.wav" -exec mediaconch -p path/to/audio_PM_policy.xml "{}" \; > path/to/ICC/DRIVEID_Medicaconch_PMs.csv` </ul> </li> |
+   | Audio | EM | <ul> <li> `cd /Volume/DRIVEID/` </ul> </li> <ul> <li> `find ./ -name "*_em.wav" -exec mediaconch -p path/to/audio_EM_policy.xml "{}" \; > path/to/ICC/DRIVEID_Medicaconch_EMs.csv` </ul> </li> |
+
+## .DS_STORE Files
+
+   * Disable .DS_Store files on MacOS El Capitan:
+
+     http://pixelcog.com/blog/2016/disable-ds_store-in-el-capitan/
+
+   * Prevent creation of .DS_Store files on network shares:
+
+     `defaults write com.apple.desktopservices DSDontWriteNetworkStores -boolean true`
+
+   * Check if it worked:
+
+     `defaults read com.apple.desktopservices DSDontWriteNetworkStores`
+
+     (Should return “true” or “1”)
+
+## Transcoding and Packaging for In-House Video Files
+
+   A transcoding and file packaging bash script (NYPLpackage.sh) that does it all (transcodes MKVs, MP4s, generates QCTools Reports, Framemd5 checksums, and packages all in the appropriate directory structure) is around for general use, but occasionally you may need to transcode single files or small groups of files. The following commands will help:
+
+**To make a MKV from a MOV master file:**
+
+   * NTSC
+
+     ```
+     ffmpeg -i input_file -vsync 0 -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bb -vf setfield=bff,setdar=4/3 -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -c:a copy output_file.mkv
+     ```
+
+   * PAL
+
+     ```
+     ffmpeg -i input_file -vsync 0 -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=tff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -c:a copy output_file.mkv
+     ```
+
+**To make a bunch of MKVS from a directory of MOVs:**
+
+   * NTSC:
+
+       ```
+       for file in *.mkv ; do ffmpeg -i "$file" -vsync 0 -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bb -vf setfield=bff,setdar=4/3 -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -c:a copy "${file%.*}.mkv" ; done
+       ```
+
+   * PAL
+
+       ```
+       for file in *.mkv ; do ffmpeg -i "$file" -vsync 0 -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=bff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -c:a copy "${file%.*}.mkv" ; done
+       ```
+
+**To make a MP4 from a MOV or MKV master file:**
+
+     ```
+     ffmpeg -i input_file -vsync 0 -map 0 -dn -c:v libx264 -movflags faststart -pix_fmt yuv420p -b:v 3500000 -bufsize 1750000 -maxrate 3500000 -vf yadif -c:a aac -strict -2 -b:a 192000 -ar 48000 -y -s 720x486 -aspect 4:3 output_file.mp4
+     ```
+
+**To make a bunch of MP4s from a directory of MOV or MKV files:**
+
+     ```
+     for file in *.mov [or *.mkv] ; do ffmpeg -i "$file" -vsync 0 -map 0 -dn -c:v libx264 -movflags faststart -pix_fmt yuv420p -b:v 3500000 -bufsize 1750000 -maxrate 3500000 -vf yadif -c:a aac -strict -2 -b:a 192000 -ar 48000 -y -s 720x486 -aspect 4:3 "${file%.*}_sc.mp4" ; done [NOTE: if your MOV/MKV files have an “_pm” in their file names, you’ll end up with a double underscore “_pm_sc.mp4”]
+     ```
+
+**Rsyncing JSON and JPEGS:**
+
+     `rsync -rtv /DRIVEID/*/*/data/*/*.json /path/to/destination`
+
+     `rsync -rtv /DRIVEID/*/*/data/*/*.jpg /path/to/destination`
+
+     Occasionally, this will result in an “argument list too long” error (mostly a problem with audio drives, which can contain thousands and thousands of files). In these cases, the following will work:
+
+     `find DRIVEID/ -name '*.json' -exec rsync -rtv --progress {} /path/to/destination ';'`
+
+     `find DRIVEID/ -name '*.jpg' -exec rsync -rtv --progress {} /path/to/destination ';'`
+
+## MPV
+
+   Install mpv: https://mpv.io/installation/
+
+## wget
+
+   For FTP and other types of file transfer
+
+   * Brew install wget:
+
+     `wget -r 'ftp://username:password@ip/directoryname'`
+   * Directory is cloned onto your home folder
+
+## Formatting Harddrives
+
+   * `Brew cask install fuse`
+
+   * `Brew install ntfs3g`
+
+## Commands
+
+   The following commands come in handy when troubleshooting specific errors, json failures, or preparing a machine for doing QC work.
+
+### Creating New HDmanifests
+
+   These commands will create manifests for all files, excluding all subdirectories and BagIt related files. You can add/remove file types within the `-iname` flags to include or exclude other types.
+
+#### Create a new HDmanifest for an Audio directory
+
+   * `cd /Volumes/DRIVEID`
+   * `find Audio/ -type f \( -iname "*.wav" -or -iname "*.json" \) > path/to/dest.csv`
+
+#### Create a new HDmanifest for an Video directory
+
+   * `cd /Volumes/DRIVEID`
+   * `find Video/ -type f \( -iname "*.mkv" -or -iname "*.mp4" -or -iname "*.json" \) > path/to/dest.csv`
+
+### Parsing Files and Reports
+
+#### Move JSON / JPGs
+
+   * `rsync -rtv /DRIVEID/*/data/*/*.json /path/to/destination`
+
+   * `rsync -rtv /DRIVEID/*/*/data/*/*.jpg /path/to/destination`
+
+   Occasionally, this will result in an “argument list too long” error (mostly a problem with audio drives, which can contain thousands and thousands of files). In these cases, the following will work:
+
+   * `find DRIVEID/ -iname '*.json' -exec rsync -rtv --progress {} /path/to/destination ';'`
+
+   * `find DRIVEID/ -iname '*.jpg' -exec rsync -rtv --progress {} /path/to/destination ';'`
+
+#### Grep JSON
+
+   The Grep tool can be used for many things, including:
+     * Parsing the ‘Logs’ folder on ICC to find the drive that contains a certain Bag
+     * Doing mass fixes on specific errors that are recurring
+     * Identifying whether all files with a known error to make a list of things to fix / get rework for.
+
+       `grep -i -H -R "someString" Volumes/HardDrive/*/*/data/*/*.json`
+
+       OR
+
+       `Cd dir/of/bags/`
+
+       `find . -name "*.json" | xargs grep "audio cassette digital"`
+
+       *This recursively searches for specific text in a json file and returns the line of text as well as the filename and path containing the text. Use `*` to mark any directories that will have variable names (such as objects / bags)*
+
+#### Grep Validation Logs
+
+   The following are examples for parsing the json validation log and bag validation log for `invalid` objects.
+
+     * `grep -i -H -R "invalid" path/to/jsonvalidationlog.txt`
+
+     * `grep -i -H -R "invalid" path/to/validationLogFile.log`
+
+### DS_Store Files
+
+#### Prevent creation of .DS_Store files on network shares
+
+   **Run in Terminal:**
+   * `defaults write com.apple.desktopservices DSDontWriteNetworkStores -boolean true`
+
+   **Run to check if it worked:**
+   * `defaults read com.apple.desktopservices DSDontWriteNetworkStores`
+     Should return “true” or “1”
+
+#### Remove .DS_Store files
+
+   * `cd [path to volume you want to clean] [enter]`
+   * `find . -name '.DS_Store' -type f -delete [enter]`
+
+     *Volume must be made writeable (be sure to put back to Read Only!), and you must not have anything in it selected in Finder - best not to open it in finder at all.*
+
+
+## Google Sheet formulas:
+
+### Flag items that aren’t in a specified range
+
+   Insert the following formula next to a cell you’d like to confirm is in a given column. If the cell is not in the given column, it will return the value of that cell (which would enable you to create a filtered list of all items that show up as missing from the column).
+
+   `=IF(COUNTIF($C:$C, $B4)=0, B4, "")`
+
+### Color-code duplicates in a range of columns
+
+     * Select range of columns (this works best with a small rage, where there are very few columns to consider, like 2)
+     * `ctrl-click` and select `conditional formatting` for just that range
+     * Use custom formula & set desired color of cell / formatting (where A:B is the range - adjust for different ranges):
+
+       `=COUNTIF($A$1:$B$1031, INDIRECT(ADDRESS(ROW(), COLUMN(), 4))) > 1`
+
+       * Good for performing check-in of physical assets (to confirm that the original list of items has been scanned
+       * Finding duplicates between two lists, i.e. the DNC list from one batch to another to make sure projects aren’t getting mixed up
+       * Checking between a list of items that have been QC’d vs total items
+
+### Creating a filtered list divided by a number (for 10%, 20% etc.)
+
+### Query for cell content
+
+   * `=QUERY( C1:C , "Select C Where C contains 'f01r01_pm.wav' " )`
+        * `(range, “Select [A, B, C, etc. in range] Where [Column] contains ‘[string]’ ”)`
