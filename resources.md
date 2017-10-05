@@ -208,4 +208,242 @@
       Python3 path/to/validate_ami_bags.py -b /path/to/bag
       ```
    *Note: The above scripts can be used for checking directories of bags or single bags, by using `-d` for directories and specifying the parent directory containing the bags, or `-b` for bag and specifying just the bag directory.*
+<<<<<<< HEAD
+>>>>>>> gregs-branch
+=======
+
+### ffmpeg
+
+#### **Audio**
+
+   * In-house Audio Edit Master > AWS Audio Edit Master / Service Copy (audio as mp4):
+     * *[individual file version]*:
+       ```
+       ffmpeg -i path/to/input_em.wav -c:a aac -b:a 128k -dither_method rectangular -ar 44100 path/to/name-of-output_em.mp4
+       ```
+
+     * *[directory of files version]*:
+       ```
+       for file in *wav ; do ffmpeg -i "$file" -c:a aac -b:a 128k -dither_method rectangular -ar 44100 "${file%.*}_sc.mp4" ; done
+       ```
+
+#### **Video**
+
+   For converting Quicktime/Uncompressed to MKV/FFV1:
+
+   * **NTSC**
+       ```
+       ffmpeg -vsync 0 -i input_file -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bb -vf setfield=bff,setdar=4/3 -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -c:a copy output_file.mkv
+       ```
+
+   * **PAL**
+       ```
+       ffmpeg -vsync 0 -i input_file -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=tff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg  -c:a copy output_file.mkv
+       ```
+
+### Mediaconch
+   * The Mediaconch GUI should be downloaded for checking individual files and for general purposes.
+
+#### Mediaconch Command-line
+
+   | Media Type | File Role | Commands |
+   |------------|:---------:|:---------|
+   | Video | PM | <ul> <li> `cd /Volume/DRIVEID/` </ul> </li> <ul> <li> `find ./ -name "*.mkv" -exec mediaconch -p path/to/video_PM_policy.xml "{}" \; > /path/to/ICC/DRIVEID_Medicaconch_PMs.csv` </ul> </li> |
+   | Video | SC | <ul> <li> `cd /Volume/DRIVEID/` </ul> </li> <ul> <li> `find ./ -name "*.mp4" -exec mediaconch -p path/to/video_SC_policy.xml "{}" \; > path/to/ICC/DRIVEID_Medicaconch_SCs.csv` </ul> </li> |
+   | Audio | PM | <ul> <li> `cd /Volume/DRIVEID/` </ul> </li> <ul> <li> `find ./ -name "*_pm.wav" -exec mediaconch -p path/to/audio_PM_policy.xml "{}" \; > path/to/ICC/DRIVEID_Medicaconch_PMs.csv` </ul> </li> |
+   | Audio | EM | <ul> <li> `cd /Volume/DRIVEID/` </ul> </li> <ul> <li> `find ./ -name "*_em.wav" -exec mediaconch -p path/to/audio_EM_policy.xml "{}" \; > path/to/ICC/DRIVEID_Medicaconch_EMs.csv` </ul> </li> |
+
+## .DS_STORE Files
+
+   * Disable .DS_Store files on MacOS El Capitan:
+
+     http://pixelcog.com/blog/2016/disable-ds_store-in-el-capitan/
+
+   * Prevent creation of .DS_Store files on network shares:
+
+     `defaults write com.apple.desktopservices DSDontWriteNetworkStores -boolean true`
+
+   * Check if it worked:
+
+     `defaults read com.apple.desktopservices DSDontWriteNetworkStores`
+
+     (Should return “true” or “1”)
+
+## Transcoding and Packaging for In-House Video Files
+
+   A transcoding and file packaging bash script (NYPLpackage.sh) that does it all (transcodes MKVs, MP4s, generates QCTools Reports, Framemd5 checksums, and packages all in the appropriate directory structure) is around for general use, but occasionally you may need to transcode single files or small groups of files. The following commands will help:
+
+**To make a MKV from a MOV master file:**
+
+   * NTSC
+
+     ```
+     ffmpeg -i input_file -vsync 0 -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bb -vf setfield=bff,setdar=4/3 -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -c:a copy output_file.mkv
+     ```
+
+   * PAL
+
+     ```
+     ffmpeg -i input_file -vsync 0 -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=tff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -c:a copy output_file.mkv
+     ```
+
+**To make a bunch of MKVS from a directory of MOVs:**
+
+   * NTSC:
+
+       ```
+       for file in *.mkv ; do ffmpeg -i "$file" -vsync 0 -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bb -vf setfield=bff,setdar=4/3 -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -c:a copy "${file%.*}.mkv" ; done
+       ```
+
+   * PAL
+
+       ```
+       for file in *.mkv ; do ffmpeg -i "$file" -vsync 0 -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=bff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -c:a copy "${file%.*}.mkv" ; done
+       ```
+
+**To make a MP4 from a MOV or MKV master file:**
+
+     ```
+     ffmpeg -i input_file -vsync 0 -map 0 -dn -c:v libx264 -movflags faststart -pix_fmt yuv420p -b:v 3500000 -bufsize 1750000 -maxrate 3500000 -vf yadif -c:a aac -strict -2 -b:a 192000 -ar 48000 -y -s 720x486 -aspect 4:3 output_file.mp4
+     ```
+
+**To make a bunch of MP4s from a directory of MOV or MKV files:**
+
+     ```
+     for file in *.mov [or *.mkv] ; do ffmpeg -i "$file" -vsync 0 -map 0 -dn -c:v libx264 -movflags faststart -pix_fmt yuv420p -b:v 3500000 -bufsize 1750000 -maxrate 3500000 -vf yadif -c:a aac -strict -2 -b:a 192000 -ar 48000 -y -s 720x486 -aspect 4:3 "${file%.*}_sc.mp4" ; done [NOTE: if your MOV/MKV files have an “_pm” in their file names, you’ll end up with a double underscore “_pm_sc.mp4”]
+     ```
+
+**Rsyncing JSON and JPEGS:**
+
+     `rsync -rtv /DRIVEID/*/*/data/*/*.json /path/to/destination`
+
+     `rsync -rtv /DRIVEID/*/*/data/*/*.jpg /path/to/destination`
+
+     Occasionally, this will result in an “argument list too long” error (mostly a problem with audio drives, which can contain thousands and thousands of files). In these cases, the following will work:
+
+     `find DRIVEID/ -name '*.json' -exec rsync -rtv --progress {} /path/to/destination ';'`
+
+     `find DRIVEID/ -name '*.jpg' -exec rsync -rtv --progress {} /path/to/destination ';'`
+
+## MPV
+
+   Install mpv: https://mpv.io/installation/
+
+## wget
+
+   For FTP and other types of file transfer
+
+   * Brew install wget:
+
+     `wget -r 'ftp://username:password@ip/directoryname'`
+   * Directory is cloned onto your home folder
+
+## Formatting Harddrives
+
+   * `Brew cask install fuse`
+
+   * `Brew install ntfs3g`
+
+## Commands
+
+   The following commands come in handy when troubleshooting specific errors, json failures, or preparing a machine for doing QC work.
+
+### Creating New HDmanifests
+
+   These commands will create manifests for all files, excluding all subdirectories and BagIt related files. You can add/remove file types within the `-iname` flags to include or exclude other types.
+
+#### Create a new HDmanifest for an Audio directory
+
+   * `cd /Volumes/DRIVEID`
+   * `find Audio/ -type f \( -iname "*.wav" -or -iname "*.json" \) > path/to/dest.csv`
+
+#### Create a new HDmanifest for an Video directory
+
+   * `cd /Volumes/DRIVEID`
+   * `find Video/ -type f \( -iname "*.mkv" -or -iname "*.mp4" -or -iname "*.json" \) > path/to/dest.csv`
+
+### Parsing Files and Reports
+
+#### Move JSON / JPGs
+
+   * `rsync -rtv /DRIVEID/*/data/*/*.json /path/to/destination`
+
+   * `rsync -rtv /DRIVEID/*/*/data/*/*.jpg /path/to/destination`
+
+   Occasionally, this will result in an “argument list too long” error (mostly a problem with audio drives, which can contain thousands and thousands of files). In these cases, the following will work:
+
+   * `find DRIVEID/ -iname '*.json' -exec rsync -rtv --progress {} /path/to/destination ';'`
+
+   * `find DRIVEID/ -iname '*.jpg' -exec rsync -rtv --progress {} /path/to/destination ';'`
+
+#### Grep JSON
+
+   The Grep tool can be used for many things, including:
+     * Parsing the ‘Logs’ folder on ICC to find the drive that contains a certain Bag
+     * Doing mass fixes on specific errors that are recurring
+     * Identifying whether all files with a known error to make a list of things to fix / get rework for.
+
+       `grep -i -H -R "someString" Volumes/HardDrive/*/*/data/*/*.json`
+
+       OR
+
+       `Cd dir/of/bags/`
+
+       `find . -name "*.json" | xargs grep "audio cassette digital"`
+
+       *This recursively searches for specific text in a json file and returns the line of text as well as the filename and path containing the text. Use `*` to mark any directories that will have variable names (such as objects / bags)*
+
+#### Grep Validation Logs
+
+   The following are examples for parsing the json validation log and bag validation log for `invalid` objects.
+
+     * `grep -i -H -R "invalid" path/to/jsonvalidationlog.txt`
+
+     * `grep -i -H -R "invalid" path/to/validationLogFile.log`
+
+### DS_Store Files
+
+#### Prevent creation of .DS_Store files on network shares
+
+   **Run in Terminal:**
+   * `defaults write com.apple.desktopservices DSDontWriteNetworkStores -boolean true`
+
+   **Run to check if it worked:**
+   * `defaults read com.apple.desktopservices DSDontWriteNetworkStores`
+     Should return “true” or “1”
+
+#### Remove .DS_Store files
+
+   * `cd [path to volume you want to clean] [enter]`
+   * `find . -name '.DS_Store' -type f -delete [enter]`
+
+     *Volume must be made writeable (be sure to put back to Read Only!), and you must not have anything in it selected in Finder - best not to open it in finder at all.*
+
+
+## Google Sheet formulas:
+
+### Flag items that aren’t in a specified range
+
+   Insert the following formula next to a cell you’d like to confirm is in a given column. If the cell is not in the given column, it will return the value of that cell (which would enable you to create a filtered list of all items that show up as missing from the column).
+
+   `=IF(COUNTIF($C:$C, $B4)=0, B4, "")`
+
+### Color-code duplicates in a range of columns
+
+     * Select range of columns (this works best with a small rage, where there are very few columns to consider, like 2)
+     * `ctrl-click` and select `conditional formatting` for just that range
+     * Use custom formula & set desired color of cell / formatting (where A:B is the range - adjust for different ranges):
+
+       `=COUNTIF($A$1:$B$1031, INDIRECT(ADDRESS(ROW(), COLUMN(), 4))) > 1`
+
+       * Good for performing check-in of physical assets (to confirm that the original list of items has been scanned
+       * Finding duplicates between two lists, i.e. the DNC list from one batch to another to make sure projects aren’t getting mixed up
+       * Checking between a list of items that have been QC’d vs total items
+
+### Creating a filtered list divided by a number (for 10%, 20% etc.)
+
+### Query for cell content
+
+   * `=QUERY( C1:C , "Select C Where C contains 'f01r01_pm.wav' " )`
+        * `(range, “Select [A, B, C, etc. in range] Where [Column] contains ‘[string]’ ”)`
 >>>>>>> gregs-branch
