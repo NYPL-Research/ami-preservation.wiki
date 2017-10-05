@@ -35,6 +35,54 @@
       * Click on the hyperlinked “get-pip.py”.
       * A tab should open that looks like a text file – save the page (Command-S) to a specific place on your computer (Desktop / Downloads / Home folder etc.).
       * In Terminal, `cd` into the directory where you downloaded the script.
+      * Run the script:
+        ```
+        python path/to/get-pip.py
+        ```
+      * Pip should now be installed.
+
+* Python 2.7.12 (for bagit) & python3 (for other things)
+   * Go to https://www.python.org/downloads/mac-osx/ and install Python 2.7.12.
+   * Then install:
+     ```
+     Brew install python3
+     ```
+   * Note: this also installs pip3, which you need in order to install python3 scripts below)
+
+* Bagit Python (install both)
+   ```
+   pip install bagit
+   ```
+   ```
+   pip3 install bagit
+   ```
+
+* Pymediainfo
+   ```
+   pip3 install pymediainfo
+   ```
+
+* Mediaconch & Mediaconch CLI
+   * Install the [Media Conch GUI](https://mediaarea.net/MediaConch/) then:
+      ```
+      brew install mediaconch
+      ```
+
+* QC Tools
+   * Go to https://bavc.org/preserve-media/preservation-tools
+   * QCtools reports / QCparse - not in use yet, but have been tested; are installed on c03 corner Mac
+      ```
+      brew install qcli
+      ```
+
+
+
+
+
+
+
+
+=======
 
 ## Scripts and Repos
 
