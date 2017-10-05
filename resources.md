@@ -291,3 +291,106 @@
    * `Brew cask install fuse`
 
    * `Brew install ntfs3g`
+
+## Commands
+
+   The following commands come in handy when troubleshooting specific errors, json failures, or preparing a machine for doing QC work.
+
+### Creating New HDmanifests
+
+   These commands will create manifests for all files, excluding all subdirectories and BagIt related files. You can add/remove file types within the `-iname` flags to include or exclude other types.
+
+#### Create a new HDmanifest for an Audio directory
+
+   * `cd /Volumes/DRIVEID`
+   * `find Audio/ -type f \( -iname "*.wav" -or -iname "*.json" \) > path/to/dest.csv`
+
+#### Create a new HDmanifest for an Video directory
+
+   * `cd /Volumes/DRIVEID`
+   * `find Video/ -type f \( -iname "*.mkv" -or -iname "*.mp4" -or -iname "*.json" \) > path/to/dest.csv`
+
+### Parsing Files and Reports
+
+#### Move JSON / JPGs
+
+   * `rsync -rtv /DRIVEID/*/data/*/*.json /path/to/destination`
+
+   * `rsync -rtv /DRIVEID/*/*/data/*/*.jpg /path/to/destination`
+
+   Occasionally, this will result in an “argument list too long” error (mostly a problem with audio drives, which can contain thousands and thousands of files). In these cases, the following will work:
+
+   * `find DRIVEID/ -iname '*.json' -exec rsync -rtv --progress {} /path/to/destination ';'`
+
+   * `find DRIVEID/ -iname '*.jpg' -exec rsync -rtv --progress {} /path/to/destination ';'`
+
+#### Grep JSON
+
+   The Grep tool can be used for many things, including:
+     * Parsing the ‘Logs’ folder on ICC to find the drive that contains a certain Bag
+     * Doing mass fixes on specific errors that are recurring
+     * Identifying whether all files with a known error to make a list of things to fix / get rework for.
+
+       `grep -i -H -R "someString" Volumes/HardDrive/*/*/data/*/*.json`
+
+       OR
+
+       `Cd dir/of/bags/`
+
+       `find . -name "*.json" | xargs grep "audio cassette digital"`
+
+       *This recursively searches for specific text in a json file and returns the line of text as well as the filename and path containing the text. Use `*` to mark any directories that will have variable names (such as objects / bags)*
+
+#### Grep Validation Logs
+
+   The following are examples for parsing the json validation log and bag validation log for `invalid` objects.
+
+     * `grep -i -H -R "invalid" path/to/jsonvalidationlog.txt`
+
+     * `grep -i -H -R "invalid" path/to/validationLogFile.log`
+
+### DS_Store Files
+
+#### Prevent creation of .DS_Store files on network shares
+
+   **Run in Terminal:**
+   * `defaults write com.apple.desktopservices DSDontWriteNetworkStores -boolean true`
+
+   **Run to check if it worked:**
+   * `defaults read com.apple.desktopservices DSDontWriteNetworkStores`
+     Should return “true” or “1”
+
+#### Remove .DS_Store files
+
+   * `cd [path to volume you want to clean] [enter]`
+   * `find . -name '.DS_Store' -type f -delete [enter]`
+
+     *Volume must be made writeable (be sure to put back to Read Only!), and you must not have anything in it selected in Finder - best not to open it in finder at all.*
+
+
+## Google Sheet formulas:
+
+### Flag items that aren’t in a specified range
+
+   Insert the following formula next to a cell you’d like to confirm is in a given column. If the cell is not in the given column, it will return the value of that cell (which would enable you to create a filtered list of all items that show up as missing from the column).
+
+   `=IF(COUNTIF($C:$C, $B4)=0, B4, "")`
+
+### Color-code duplicates in a range of columns
+
+     * Select range of columns (this works best with a small rage, where there are very few columns to consider, like 2)
+     * `ctrl-click` and select `conditional formatting` for just that range
+     * Use custom formula & set desired color of cell / formatting (where A:B is the range - adjust for different ranges):
+
+       `=COUNTIF($A$1:$B$1031, INDIRECT(ADDRESS(ROW(), COLUMN(), 4))) > 1`
+
+       * Good for performing check-in of physical assets (to confirm that the original list of items has been scanned
+       * Finding duplicates between two lists, i.e. the DNC list from one batch to another to make sure projects aren’t getting mixed up
+       * Checking between a list of items that have been QC’d vs total items
+
+### Creating a filtered list divided by a number (for 10%, 20% etc.)
+
+### Query for cell content
+
+   * `=QUERY( C1:C , "Select C Where C contains 'f01r01_pm.wav' " )`
+        * `(range, “Select [A, B, C, etc. in range] Where [Column] contains ‘[string]’ ”)`
