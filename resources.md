@@ -200,3 +200,94 @@
    | Video | SC | <ul> <li> `cd /Volume/DRIVEID/` </ul> </li> <ul> <li> `find ./ -name "*.mp4" -exec mediaconch -p path/to/video_SC_policy.xml "{}" \; > path/to/ICC/DRIVEID_Medicaconch_SCs.csv` </ul> </li> |
    | Audio | PM | <ul> <li> `cd /Volume/DRIVEID/` </ul> </li> <ul> <li> `find ./ -name "*_pm.wav" -exec mediaconch -p path/to/audio_PM_policy.xml "{}" \; > path/to/ICC/DRIVEID_Medicaconch_PMs.csv` </ul> </li> |
    | Audio | EM | <ul> <li> `cd /Volume/DRIVEID/` </ul> </li> <ul> <li> `find ./ -name "*_em.wav" -exec mediaconch -p path/to/audio_EM_policy.xml "{}" \; > path/to/ICC/DRIVEID_Medicaconch_EMs.csv` </ul> </li> |
+
+## .DS_STORE Files
+
+   * Disable .DS_Store files on MacOS El Capitan:
+
+     http://pixelcog.com/blog/2016/disable-ds_store-in-el-capitan/
+
+   * Prevent creation of .DS_Store files on network shares:
+
+     `defaults write com.apple.desktopservices DSDontWriteNetworkStores -boolean true`
+
+   * Check if it worked:
+
+     `defaults read com.apple.desktopservices DSDontWriteNetworkStores`
+
+     (Should return “true” or “1”)
+
+## Transcoding and Packaging for In-House Video Files
+
+   A transcoding and file packaging bash script (NYPLpackage.sh) that does it all (transcodes MKVs, MP4s, generates QCTools Reports, Framemd5 checksums, and packages all in the appropriate directory structure) is around for general use, but occasionally you may need to transcode single files or small groups of files. The following commands will help:
+
+**To make a MKV from a MOV master file:**
+
+   * NTSC
+
+     ```
+     ffmpeg -i input_file -vsync 0 -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bb -vf setfield=bff,setdar=4/3 -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -c:a copy output_file.mkv
+     ```
+
+   * PAL
+
+     ```
+     ffmpeg -i input_file -vsync 0 -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=tff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -c:a copy output_file.mkv
+     ```
+
+**To make a bunch of MKVS from a directory of MOVs:**
+
+   * NTSC:
+
+       ```
+       for file in *.mkv ; do ffmpeg -i "$file" -vsync 0 -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bb -vf setfield=bff,setdar=4/3 -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -c:a copy "${file%.*}.mkv" ; done
+       ```
+
+   * PAL
+
+       ```
+       for file in *.mkv ; do ffmpeg -i "$file" -vsync 0 -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=bff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -c:a copy "${file%.*}.mkv" ; done
+       ```
+
+**To make a MP4 from a MOV or MKV master file:**
+
+     ```
+     ffmpeg -i input_file -vsync 0 -map 0 -dn -c:v libx264 -movflags faststart -pix_fmt yuv420p -b:v 3500000 -bufsize 1750000 -maxrate 3500000 -vf yadif -c:a aac -strict -2 -b:a 192000 -ar 48000 -y -s 720x486 -aspect 4:3 output_file.mp4
+     ```
+
+**To make a bunch of MP4s from a directory of MOV or MKV files:**
+
+     ```
+     for file in *.mov [or *.mkv] ; do ffmpeg -i "$file" -vsync 0 -map 0 -dn -c:v libx264 -movflags faststart -pix_fmt yuv420p -b:v 3500000 -bufsize 1750000 -maxrate 3500000 -vf yadif -c:a aac -strict -2 -b:a 192000 -ar 48000 -y -s 720x486 -aspect 4:3 "${file%.*}_sc.mp4" ; done [NOTE: if your MOV/MKV files have an “_pm” in their file names, you’ll end up with a double underscore “_pm_sc.mp4”]
+     ```
+
+**Rsyncing JSON and JPEGS:**
+
+     `rsync -rtv /DRIVEID/*/*/data/*/*.json /path/to/destination`
+
+     `rsync -rtv /DRIVEID/*/*/data/*/*.jpg /path/to/destination`
+
+     Occasionally, this will result in an “argument list too long” error (mostly a problem with audio drives, which can contain thousands and thousands of files). In these cases, the following will work:
+
+     `find DRIVEID/ -name '*.json' -exec rsync -rtv --progress {} /path/to/destination ';'`
+
+     `find DRIVEID/ -name '*.jpg' -exec rsync -rtv --progress {} /path/to/destination ';'`
+
+## MPV
+
+   Install mpv: https://mpv.io/installation/
+
+## wget
+
+   For FTP and other types of file transfer
+
+   * Brew install wget:
+
+     `wget -r 'ftp://username:password@ip/directoryname'`
+   * Directory is cloned onto your home folder
+
+## Formatting Harddrives
+
+   * `Brew cask install fuse`
+
+   * `Brew install ntfs3g`
