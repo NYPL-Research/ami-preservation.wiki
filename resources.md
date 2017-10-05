@@ -35,7 +35,6 @@
       * Click on the hyperlinked “get-pip.py”.
       * A tab should open that looks like a text file – save the page (Command-S) to a specific place on your computer (Desktop / Downloads / Home folder etc.).
       * In Terminal, `cd` into the directory where you downloaded the script.
-<<<<<<< HEAD
       * Run the script:
         ```
         python path/to/get-pip.py
@@ -208,9 +207,6 @@
       Python3 path/to/validate_ami_bags.py -b /path/to/bag
       ```
    *Note: The above scripts can be used for checking directories of bags or single bags, by using `-d` for directories and specifying the parent directory containing the bags, or `-b` for bag and specifying just the bag directory.*
-<<<<<<< HEAD
->>>>>>> gregs-branch
-=======
 
 ### ffmpeg
 
@@ -446,4 +442,3 @@
 
    * `=QUERY( C1:C , "Select C Where C contains 'f01r01_pm.wav' " )`
         * `(range, “Select [A, B, C, etc. in range] Where [Column] contains ‘[string]’ ”)`
->>>>>>> gregs-branch
