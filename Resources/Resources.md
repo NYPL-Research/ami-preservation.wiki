@@ -299,27 +299,27 @@
 
 **To make a MP4 from a MOV or MKV master file:**
 
-     ```
-     ffmpeg -i input_file -vsync 0 -map 0 -dn -c:v libx264 -movflags faststart -pix_fmt yuv420p -b:v 3500000 -bufsize 1750000 -maxrate 3500000 -vf yadif -c:a aac -strict -2 -b:a 192000 -ar 48000 -y -s 720x486 -aspect 4:3 output_file.mp4
-     ```
+  ```
+  ffmpeg -i input_file -vsync 0 -map 0 -dn -c:v libx264 -movflags faststart -pix_fmt yuv420p -b:v 3500000 -bufsize 1750000 -maxrate 3500000 -vf yadif -c:a aac -strict -2 -b:a 192000 -ar 48000 -y -s 720x486 -aspect 4:3 output_file.mp4
+  ```
 
 **To make a bunch of MP4s from a directory of MOV or MKV files:**
 
-     ```
-     for file in *.mov [or *.mkv] ; do ffmpeg -i "$file" -vsync 0 -map 0 -dn -c:v libx264 -movflags faststart -pix_fmt yuv420p -b:v 3500000 -bufsize 1750000 -maxrate 3500000 -vf yadif -c:a aac -strict -2 -b:a 192000 -ar 48000 -y -s 720x486 -aspect 4:3 "${file%.*}_sc.mp4" ; done [NOTE: if your MOV/MKV files have an “_pm” in their file names, you’ll end up with a double underscore “_pm_sc.mp4”]
-     ```
+  ```
+  for file in *.mov [or *.mkv] ; do ffmpeg -i "$file" -vsync 0 -map 0 -dn -c:v libx264 -movflags faststart -pix_fmt yuv420p -b:v 3500000 -bufsize 1750000 -maxrate 3500000 -vf yadif -c:a aac -strict -2 -b:a 192000 -ar 48000 -y -s 720x486 -aspect 4:3 "${file%.*}_sc.mp4" ; done [NOTE: if your MOV/MKV files have an “_pm” in their file names, you’ll end up with a double underscore “_pm_sc.mp4”]
+  ```
 
 **Rsyncing JSON and JPEGS:**
 
-     `rsync -rtv /DRIVEID/*/*/data/*/*.json /path/to/destination`
+  `rsync -rtv /DRIVEID/*/*/data/*/*.json /path/to/destination`
 
-     `rsync -rtv /DRIVEID/*/*/data/*/*.jpg /path/to/destination`
+  `rsync -rtv /DRIVEID/*/*/data/*/*.jpg /path/to/destination`
 
-     Occasionally, this will result in an “argument list too long” error (mostly a problem with audio drives, which can contain thousands and thousands of files). In these cases, the following will work:
+Occasionally, this will result in an “argument list too long” error (mostly a problem with audio drives, which can contain thousands and thousands of files). In these cases, the following will work:
 
-     `find DRIVEID/ -name '*.json' -exec rsync -rtv --progress {} /path/to/destination ';'`
+  `find DRIVEID/ -name '*.json' -exec rsync -rtv --progress {} /path/to/destination ';'`
 
-     `find DRIVEID/ -name '*.jpg' -exec rsync -rtv --progress {} /path/to/destination ';'`
+  `find DRIVEID/ -name '*.jpg' -exec rsync -rtv --progress {} /path/to/destination ';'`
 
 ## MPV
 
@@ -374,28 +374,28 @@
 
 #### Grep JSON
 
-   The Grep tool can be used for many things, including:
-     * Parsing the ‘Logs’ folder on ICC to find the drive that contains a certain Bag
-     * Doing mass fixes on specific errors that are recurring
-     * Identifying whether all files with a known error to make a list of things to fix / get rework for.
+The Grep tool can be used for many things, including:
+   * Parsing the ‘Logs’ folder on ICC to find the drive that contains a certain Bag
+   * Doing mass fixes on specific errors that are recurring
+   * Identifying whether all files with a known error to make a list of things to fix / get rework for.
 
-       `grep -i -H -R "someString" Volumes/HardDrive/*/*/data/*/*.json`
+   `grep -i -H -R "someString" Volumes/HardDrive/*/*/data/*/*.json`
 
-       OR
+   OR
 
-       `Cd dir/of/bags/`
+   `Cd dir/of/bags/`
 
-       `find . -name "*.json" | xargs grep "audio cassette digital"`
+   `find . -name "*.json" | xargs grep "audio cassette digital"`
 
-       *This recursively searches for specific text in a json file and returns the line of text as well as the filename and path containing the text. Use `*` to mark any directories that will have variable names (such as objects / bags)*
+  *This recursively searches for specific text in a json file and returns the line of text as well as the filename and path containing the text. Use * to mark any directories that will have variable names (such as objects / bags)*
 
 #### Grep Validation Logs
 
-   The following are examples for parsing the json validation log and bag validation log for `invalid` objects.
+  The following are examples for parsing the json validation log and bag validation log for `invalid` objects.
 
-     * `grep -i -H -R "invalid" path/to/jsonvalidationlog.txt`
+   * `grep -i -H -R "invalid" path/to/jsonvalidationlog.txt`
 
-     * `grep -i -H -R "invalid" path/to/validationLogFile.log`
+   * `grep -i -H -R "invalid" path/to/validationLogFile.log`
 
 ### DS_Store Files
 
@@ -406,6 +406,7 @@
 
    **Run to check if it worked:**
    * `defaults read com.apple.desktopservices DSDontWriteNetworkStores`
+
      Should return “true” or “1”
 
 #### Remove .DS_Store files
