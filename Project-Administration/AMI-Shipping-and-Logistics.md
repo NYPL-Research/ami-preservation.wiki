@@ -22,9 +22,9 @@ Updated: March 22, 2017
 * **Media Type**: Change all contents to match required JSON schema values for 'source.object.type':(i.e. “video cassette” becomes “video cassette analog” or “video cassette digital” depending on what format the video is).
 * **Make sure ‘U-matic’ is spelled with LOWERCASE “m”**
 * **Find & Replacements**:
-  * Do first: replace “ in box ID with “inch”
-  * Do second: Replace all \ with \\
-  * Do last: Replace “ with \”
+  * (Do first) **Archival Box ID** column: Find & replace “ in Box ID with “inch”
+  * (Do second) **Select whole sheet**: Find & replace all \ with \\
+  * (Do last) **Select whole sheet**: Find & replace “ with \”
 
 ## Arrangements and coordination with shipping companies
 
