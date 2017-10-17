@@ -14,14 +14,14 @@ Updated: March 22, 2017
 * Rick sends Rebecca CMS export; Rebecca duplicates it and creates a metadata inventory. 
 
 ### MPA makes adjustments to the following data in Rick's CMS export:
-* Face: only for audio; delete contents for other formats
-* Diameter - delete any “0” values (0 is not a diameter)
-* Stock length (minutes): delete contents (values are inconsistent - some say “10min” “10” “10 minutes” “10:00:00” etc. and would mess up the vendor’s import)
-* Stock Manufacturer: Create a “Stock Product ID” column and split out contents of Manufacturer & product code
-* Metadata version: add current version (per May 2017 = 2.0.0)
-* Media Type: Change all contents to match required JSON schema values for 'source.object.type':(i.e. “video cassette” becomes “video cassette analog” or “video cassette digital” depending on what format the video is).
-* Make sure ‘U-matic’ is spelled with LOWERCASE “m”
-* Find & Replacements:
+* **Face**: only for audio; delete contents for other formats
+* **Diameter**: delete any “0” values (0 is not a diameter)
+* **Stock length (minutes)**: delete contents (values are inconsistent - some say “10min” “10” “10 minutes” “10:00:00” etc. and would mess up the vendor’s import)
+* **Stock Manufacturer**: Create a “Stock Product ID” column and split out contents of Manufacturer & product code
+* **Metadata version**: add current version (per May 2017 = 2.0.0)
+* **Media Type**: Change all contents to match required JSON schema values for 'source.object.type':(i.e. “video cassette” becomes “video cassette analog” or “video cassette digital” depending on what format the video is).
+* **Make sure ‘U-matic’ is spelled with LOWERCASE “m”**
+* **Find & Replacements**:
   * Do first: replace “ in box ID with “inch”
   * Do second: Replace all \ with \\
   * Do last: Replace “ with \”
