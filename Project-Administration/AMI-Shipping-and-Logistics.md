@@ -24,7 +24,7 @@ Updated: March 22, 2017
 * **Find & Replacements**:
   * (Do first) **Archival Box ID** column: Find & replace ```“``` in Box ID with ```inch```
   * (Do second) **Select whole sheet**: Find & replace all ```\``` with ```\\```
-  * (Do last) **Select whole sheet**: Find & replace ```“``` with ```\”```
+  * (Do last) **Select whole sheet**: Find & replace double-quotes:```“``` with escape+double-quotes: ```\“```
 
 ## Arrangements and coordination with shipping companies
 
