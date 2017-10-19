@@ -32,6 +32,8 @@ Updated: March 22, 2017
 * Boxes get pulled by Rick’s team; Rick’s team does inventory.
 * Boxes get moved into LSC Rm. 306 / Cage
 * Boxes get checked against CMS export to make sure everything is there; items may need to be checked as well if any discrepancies occur (print CMS export box list and check off manually)
+  * create 'box list' sheet in 'vendorInventory' worksheet for your shipment (the one that was just cleaned): **Make pivot table of Box IDs & Box barcodes**
+  * create 'box-check' sheet and copy formulas from template document to create scannable "disappearing" list
 (Manual check off)
 * If media is not yet boxed, each item barcode is scanned to check against metadata export using inventory document with built in formula (the “checker” sheet)
 * [LINK TO SHIPPING INVENTORY TEMPLATE]
