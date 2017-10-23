@@ -1,5 +1,5 @@
 ## CMS Batching
 ## Metadata preparation
-## [NYPL Shipping & Logisitcs](AMI-Shipping-and-Logistics)
+## [NYPL Shipping & Logistics](AMI-Shipping-and-Logistics)
 ## Vendor Shipping & Handling 
 * Guidelines for how vendors should handle shipping, handling, and delivery of collections and digital assets are outlined in[***ami-handling*** on GitHub](https://github.com/NYPL/ami-handling)
