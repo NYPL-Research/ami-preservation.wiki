@@ -11,7 +11,7 @@ Updated: March 22, 2017
 
 ## Creation of Metadata Inventory & Shipping Documents
 
-* Rick sends Rebecca CMS export; Rebecca duplicates it and creates a metadata inventory. 
+* Rick sends Rebecca CMS export; Rebecca duplicates it and creates a metadata inventory.
 
 ### MPA makes adjustments to the following data in Rick's CMS export:
 * **Face**: only for audio; delete contents for other formats / media types (optical video that has faces will just need to be fixed by vendors; this will probably be rare)
@@ -23,8 +23,8 @@ Updated: March 22, 2017
 * **Make sure ```U-matic``` is spelled with LOWERCASE “m”**
 * **Find & Replacements**:
   * (Do first) **Archival Box ID** column: Find & replace ```“``` in Box ID with ```inch```
-  * (Do second) **Select whole sheet**: Find & replace all ```\``` with ```\\```
-  * (Do last) **Select whole sheet**: Find & replace double-quotes:```“``` with escape+double-quotes: ```\“```
+  * (Do second) **Select whole sheet**: Find & replace all ```\``` with ```-```
+  * (Do last) **Select whole sheet**: Find & replace double-quotes:```“``` with two single-quotes: ```''```
 
 ## Arrangements and coordination with shipping companies
 
@@ -49,7 +49,7 @@ Updated: March 22, 2017
 * Provide security with Property Pass; arrange for loading dock assistance for estimated time of delivery.
 
 ## Return Shipment Procedures
-Arrange for return of media…(insert workflow items here) 
+Arrange for return of media…(insert workflow items here)
 
 ## General Shipping Info
 
@@ -73,6 +73,6 @@ Shipper Contact Information
 Atelier 4 Inc
 35-00 47th Avenue
 Long Island City, NY 11101-2434
-tel 718.433.3500 fax. 718.433.3510 
+tel 718.433.3500 fax. 718.433.3510
 Contacts: Mark Mann, Sales Associate
 Jennifer Pijuan, Local Dispatch

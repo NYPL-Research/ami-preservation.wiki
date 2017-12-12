@@ -2,7 +2,7 @@
 
 ## Packages and Software
 
-##### NOTE: Be aware of where on your computer you are installing scripts. If you are not familiar with command line tools and usage, ask for help.
+**NOTE: Be aware of where on your computer you are installing scripts. If you are not familiar with command line tools and usage, please ask for help before installing anything.**
 
 * Download Microsoft Office / Open Office
 * Applications:
@@ -30,7 +30,7 @@
       ```
       pip --version
       ```
-   * If you get a version number, you can install bagit python (skip the pip instructions below and move on to installing bagit). If you get a message that pip isn’t installed, install pip:
+   * If you get a version number, you can install BagIt Python (skip the pip instructions below and move on to installing bagit). If you get a message that pip isn’t installed, install pip:
       * Go to https://pip.pypa.io/en/stable/installing/
       * Click on the hyperlinked “get-pip.py”.
       * A tab should open that looks like a text file – save the page (Command-S) to a specific place on your computer (Desktop / Downloads / Home folder etc.).
@@ -74,14 +74,6 @@
       ```
       brew install qcli
       ```
-
-
-
-
-
-
-
-
 =======
 
 ## Scripts and Repos
@@ -420,26 +412,22 @@ The Grep tool can be used for many things, including:
 ## Google Sheet formulas:
 
 ### Flag items that aren’t in a specified range
-
-   Insert the following formula next to a cell you’d like to confirm is in a given column. If the cell is not in the given column, it will return the value of that cell (which would enable you to create a filtered list of all items that show up as missing from the column).
-
-   `=IF(COUNTIF($C:$C, $B4)=0, B4, "")`
+Insert the following formula next to a cell you’d like to confirm is in a given column. If the cell is not in the given column, it will return the value of that cell (which would enable you to create a filtered list of all items that show up as missing from the column).
+`=IF(COUNTIF($C:$C, $B4)=0, B4, "")`
 
 ### Color-code duplicates in a range of columns
+* Select range of columns (this works best with a small rage, where there are very few columns to consider, like 2)
+* `ctrl-click` and select `conditional formatting` for just that range.
+* Use custom formula below & set desired color of cell / formatting (where A:B is the range - adjust for different ranges):
+`=COUNTIF($A$1:$B$1031, INDIRECT(ADDRESS(ROW(), COLUMN(), 4))) > 1`
 
-     * Select range of columns (this works best with a small rage, where there are very few columns to consider, like 2)
-     * `ctrl-click` and select `conditional formatting` for just that range
-     * Use custom formula & set desired color of cell / formatting (where A:B is the range - adjust for different ranges):
-
-       `=COUNTIF($A$1:$B$1031, INDIRECT(ADDRESS(ROW(), COLUMN(), 4))) > 1`
-
-       * Good for performing check-in of physical assets (to confirm that the original list of items has been scanned
-       * Finding duplicates between two lists, i.e. the DNC list from one batch to another to make sure projects aren’t getting mixed up
-       * Checking between a list of items that have been QC’d vs total items
+  * Good for performing check-in of physical assets (to confirm that the original list of items has been scanned
+  * Finding duplicates between two lists, i.e. the DNC list from one batch to another to make sure projects aren’t getting mixed up
+  * Checking between a list of items that have been QC’d vs total items
 
 ### Creating a filtered list divided by a number (for 10%, 20% etc.)
 
 ### Query for cell content
 
-   * `=QUERY( C1:C , "Select C Where C contains 'f01r01_pm.wav' " )`
-        * `(range, “Select [A, B, C, etc. in range] Where [Column] contains ‘[string]’ ”)`
+   * `=QUERY( C1:C, "Select C Where C contains 'f01r01_pm.wav' " )`
+        * Syntax = ([range], “Select [column in range] Where [same column in range] contains ‘[string]’ ” )
