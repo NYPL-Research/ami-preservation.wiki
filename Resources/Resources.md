@@ -419,6 +419,7 @@ Insert the following formula next to a cell you’d like to confirm is in a give
 * Select range of columns (this works best with a small rage, where there are very few columns to consider, like 2)
 * `ctrl-click` and select `conditional formatting` for just that range.
 * Use custom formula below & set desired color of cell / formatting (where A:B is the range - adjust for different ranges):
+
 `=COUNTIF($A$1:$B$1031, INDIRECT(ADDRESS(ROW(), COLUMN(), 4))) > 1`
 
   * Good for performing check-in of physical assets (to confirm that the original list of items has been scanned
