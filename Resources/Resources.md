@@ -432,3 +432,56 @@ Insert the following formula next to a cell you’d like to confirm is in a give
 
    * `=QUERY( C1:C, "Select C Where C contains 'f01r01_pm.wav' " )`
         * Syntax = ([range], “Select [column in range] Where [same column in range] contains ‘[string]’ ” )
+
+## Working with tars
+For many years, the standard PAMI workflow was to tar (create a _(t)ape (ar)chive_, or "tarball") any complexly structured AMI deliverables. Typically, this was used for born digital original documentation, and by creating a singular file (with a .tar extension) that could stand in for multiple files and directories, we were able to achieve certain measure of control, consistency, and ease of movement/storage. The tar manual (`man tar`) offers a full list of options/flags, but here are some helpful commands:
+
+### Creating tars
+To create a tarball without compression:
+```
+tar -cvf mytar.tar input_directory
+```
+To create a tarball with gzip compression:
+```
+tar -czvf mytar.tar input_directory
+```
+The `-c` flag specifies the creation of a tar, `-v` the verbose output printed to your terminal window, `-z` the gzip compression, and `-f` the specified file that will be written to or read from.
+
+### Examining tars
+To get a list of all files and directories within a tar (with permissions and file sizes):
+```
+tar -tvf mytar.tar
+```
+Without permissions and file sizes:
+```
+tar -tf mytar.tar
+```
+To list all files (but not directories):
+```
+tar -tvf --exclude=".*" mytar.tar
+```
+Batching (output to csv):
+```
+find ExcelBornDigital/ -name '*.tar' -exec tar -tzf {} --exclude=".*" ';' > /Users/pamiaudio/Desktop/ICA_borndigital.csv
+```
+
+### Extracting files from tars
+To extract a file from a tar:
+
+`cd` into the directory in which you'd like to copy the file, and  
+
+```
+tar -xvf mytar.tar myfile.ext
+```
+
+Some things to note:
+* The tar will still be intact; the file will simply be copied to your chosen location
+* You'll need the full file path (which you can get by using the -tf command)
+* Tar is picky about spaces, so you may need to transform something like this:
+```
+Volumes/lpa/Working Storage/Transfer/2 - Ready for Finishing/zUnprocessedOrigidocsDAN/myd_mgzidvd57093_v01/Capture Scratch/Alvin Ailey 2012/CAM A4.mov
+```
+* To something like this:
+```
+Volumes/lpa/Working\ Storage/Transfer/2\ -\ Ready\ for\ Finishing/zUnprocessedOrigidocsDAN/myd_mgzidvd57093_v01/Capture\ Scratch/Alvin\ Ailey 2012/CAM\ A4.mov
+```
