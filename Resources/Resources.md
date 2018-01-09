@@ -104,7 +104,7 @@
       * Mount drive
       * Open Terminal
       * `cd ami-tools`
-      * `path/to/survey_drive.py -d path/to/Volume -o path/to/location_for_Reports`
+      * `python3 path/to/survey_drive.py -d path/to/Volume -o path/to/location_for_Reports`
 
 #### **Media-ingest-json-bag-parser**
    (Copied from Stephen)
