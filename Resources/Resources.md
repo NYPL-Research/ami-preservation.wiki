@@ -259,47 +259,59 @@
 
 ## Transcoding and Packaging for In-House Video Files
 
-   A transcoding and file packaging bash script (NYPLpackage.sh) that does it all (transcodes MKVs, MP4s, generates QCTools Reports, Framemd5 checksums, and packages all in the appropriate directory structure) is around for general use, but occasionally you may need to transcode single files or small groups of files. The following commands will help:
+   A transcoding and packaging bash script (NYPLpackage.sh) that does it all (transcodes MKVs, MP4s, generates QCTools Reports, Framemd5 checksums, and packages all in the appropriate directory structure) is around for general use, but occasionally you may need to transcode single files or small groups of files. The following commands will help:
 
-**To make a MKV from a MOV master file:**
+**To make an MKV from an uncompressed source:**
 
    * NTSC
 
      ```
-     ffmpeg -i input_file -vsync 0 -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bb -vf setfield=bff,setdar=4/3 -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -c:a copy output_file.mkv
+     ffmpeg -i input_file -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bb -vf setfield=bff,setdar=4/3 -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -c:a copy output_file.mkv
      ```
 
    * PAL
 
      ```
-     ffmpeg -i input_file -vsync 0 -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=tff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -c:a copy output_file.mkv
+     ffmpeg -i input_file -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=tff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -c:a copy output_file.mkv
      ```
 
-**To make a bunch of MKVS from a directory of MOVs:**
+**Batch version:**
 
    * NTSC:
 
        ```
-       for file in *.mkv ; do ffmpeg -i "$file" -vsync 0 -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bb -vf setfield=bff,setdar=4/3 -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -c:a copy "${file%.*}.mkv" ; done
+       for file in *.mov ; do ffmpeg -i "$file" -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bb -vf setfield=bff,setdar=4/3 -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -c:a copy "${file%.*}.mkv" ; done
        ```
 
    * PAL
 
        ```
-       for file in *.mkv ; do ffmpeg -i "$file" -vsync 0 -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=bff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -c:a copy "${file%.*}.mkv" ; done
+       for file in *.mov ; do ffmpeg -i "$file" -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=bff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -c:a copy "${file%.*}.mkv" ; done
        ```
 
-**To make a MP4 from a MOV or MKV master file:**
+**To make an MP4:**
 
   ```
-  ffmpeg -i input_file -vsync 0 -map 0 -dn -c:v libx264 -movflags faststart -pix_fmt yuv420p -b:v 3500000 -bufsize 1750000 -maxrate 3500000 -vf yadif -c:a aac -strict -2 -b:a 192000 -ar 48000 -y -s 720x486 -aspect 4:3 output_file.mp4
+  ffmpeg -i input_file -map 0 -dn -c:v libx264 -movflags faststart -pix_fmt yuv420p -b:v 3500000 -bufsize 1750000 -maxrate 3500000 -vf yadif -c:a aac -strict -2 -b:a 192000 -ar 48000 -y -s 720x486 -aspect 4:3 output_file.mp4
   ```
 
-**To make a bunch of MP4s from a directory of MOV or MKV files:**
+**Batch version:**
 
   ```
-  for file in *.mov [or *.mkv] ; do ffmpeg -i "$file" -vsync 0 -map 0 -dn -c:v libx264 -movflags faststart -pix_fmt yuv420p -b:v 3500000 -bufsize 1750000 -maxrate 3500000 -vf yadif -c:a aac -strict -2 -b:a 192000 -ar 48000 -y -s 720x486 -aspect 4:3 "${file%.*}_sc.mp4" ; done [NOTE: if your MOV/MKV files have an “_pm” in their file names, you’ll end up with a double underscore “_pm_sc.mp4”]
+  for file in *.mov [or *.mkv] ; do ffmpeg -i "$file" -map 0 -dn -c:v libx264 -movflags faststart -pix_fmt yuv420p -b:v 3500000 -bufsize 1750000 -maxrate 3500000 -vf yadif -c:a aac -strict -2 -b:a 192000 -ar 48000 -y -s 720x486 -aspect 4:3 "${file%.*}_sc.mp4" ; done [NOTE: if your MOV/MKV files have an “_pm” in their file names, you’ll end up with a double underscore “_pm_sc.mp4”]
   ```
+
+**To make a Prores 422 HQ from an uncompressed or lossless source:**
+
+```
+ffmpeg -i input_file -map 0 -dn -c:v prores_ks -profile:v 3 -vf yadif -c:a copy output_file.mov
+```
+
+**Batch version:**
+
+```
+for file in *.mkv ; do ffmpeg -i "$file" -map 0 -dn -c:v prores_ks -profile:v 3 -vf yadif -c:a copy "${file%.*}_prores.mov" ; done
+```
 
 **Rsyncing JSON and JPEGS:**
 
