@@ -336,7 +336,7 @@ Occasionally, this will result in an “argument list too long” error (mostly 
    * Brew install wget:
 
      `wget -r 'ftp://username:password@ip/directoryname'`
-   * Directory is cloned onto your home folder
+   * Directory is cloned onto your current working directory
 
 ## Formatting Harddrives
 
