@@ -211,3 +211,7 @@ The most important thing about doing QC.
 ### Tools
 
 See [PAMI Tools List ](https://docs.google.com/a/nypl.org/document/d/12RUhtvKYv66v8yKCKtEvqAIIXSGPqs6HqaXaQNB6aoU/edit?usp=sharing)for descriptions, usage, and installation instructions
+
+### Commands
+**Copy all JSON files on a drive to a location**
+```find /Volumes/VOLUMENAME/ -name '*.json' -exec cp {} path/to/destination ';'```
