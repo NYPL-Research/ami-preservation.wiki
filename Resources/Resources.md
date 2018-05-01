@@ -304,13 +304,13 @@
 **To make a Prores 422 HQ from an uncompressed or lossless source:**
 
 ```
-ffmpeg -i input_file -map 0 -dn -c:v prores_ks -profile:v 3 -vf yadif -c:a copy output_file.mov
+ffmpeg -i input_file -map 0:a -map 0:v -c:v prores_ks -profile:v 3 -vf yadif -c:a copy output_file.mov
 ```
 
 **Batch version:**
 
 ```
-for file in *.mkv ; do ffmpeg -i "$file" -map 0 -dn -c:v prores_ks -profile:v 3 -vf yadif -c:a copy "${file%.*}_prores.mov" ; done
+for file in *.mkv ; do ffmpeg -i "$file" -map 0:a -map 0:v -c:v prores_ks -profile:v 3 -vf yadif -c:a copy "${file%.*}_prores.mov" ; done
 ```
 
 **Rsyncing JSON and JPEGS:**
