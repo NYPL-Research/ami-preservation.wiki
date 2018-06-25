@@ -17,6 +17,8 @@
 
 ### Trello 
 * [Trello](https://trello.com/nyplamipreservationlabs) is used to track progress on both in-house and vendor work orders.
+### Google Drive AMI 
+* Google Drive is used for storing and sharing internal documents related to AMI work (specific folders are shared as needed with staff). 
 
 ## Project Close-Out
 ### Project Summaries
