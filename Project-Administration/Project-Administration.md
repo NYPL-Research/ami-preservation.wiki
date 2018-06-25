@@ -16,7 +16,7 @@
 * Vendor shipments are received according to [ami-handling](https://github.com/NYPL/ami-handling) procedures.
 
 ### Trello 
-* Trello is used to track progress on both in-house and vendor work orders.
+* [Trello](https://trello.com/nyplamipreservationlabs) is used to track progress on both in-house and vendor work orders.
 
 ## Project Close-Out
 ### Project Summaries
