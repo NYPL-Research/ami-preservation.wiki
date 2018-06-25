@@ -1,19 +1,9 @@
 # AMI Pre-digitization inventory, shipping, & logistics
-Updated: March 22, 2017
-## Collection Pre-Shipment & Shipment
-* Historic data (give dates)
-* total quantity of items
-* average items per shipment
-* total number of containers
-* average containers per shipment
-* total shipping costs
-* average shipping cost per shipment (one-way)
-
 ## Creation of Metadata Inventory & Shipping Documents
 
-* Rick sends Rebecca CMS export; Rebecca duplicates it and creates a metadata inventory.
+* SFP sends CMS export to PAMI
 
-### MPA makes adjustments to the following data in Rick's CMS export:
+### CMS export processing:
 * **Face**: only for audio; delete contents for other formats / media types (optical video that has faces will just need to be fixed by vendors; this will probably be rare)
 * **Diameter**: delete any ```0``` values (```0``` is not a diameter)
 * **Stock length (minutes)**: delete all column contents (values are inconsistent - some say “10min” “10” “10 minutes” “10:00:00” etc. and would mess up the vendor’s import)
