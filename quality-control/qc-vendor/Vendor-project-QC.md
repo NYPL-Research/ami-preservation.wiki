@@ -21,18 +21,8 @@ Our QC workflows vary slightly between Vendor and In-House deliverables, so the 
 For Vendor deliverables, QC is performed directly on hard-drives (with the exception of audio deliverables that can be migrated to our server and made accessible to the audio engineers).
 
 ### Mounting Drives Read-Only
-The most important thing about doing QC.
+   The most important step during QC is to mount your drive(s) [Read-Only](https://github.com/NYPL/ami-preservation/wiki/Resources#mounting-drives-read-only)
 
-  * Open Terminal
-  * Open Disk Utility
-  * Plug in/turn on hard drive
-  * Unmount using Disk Utility (or using Terminal command ‘umount’)
-  * Make note of diskID:
-    * In Disk utility, click “info” or select the drive on the list and type ‘command+i’
-      * or use Terminal command ‘list’
-  * In Terminal, type the following, where “diskID” = the diskID you just found (i.e. disk1s2):
-    * Diskutil mount readOnly diskID
-  * Your disk should be mounted read-only now
 
 ### JSON Validation
 
@@ -114,20 +104,6 @@ The most important thing about doing QC.
   - Software requirements:
     - Text editor (Atom, Text Edit, Notepad all equally fine)
     - VLC
-
-#### Mount Read Only
-  - Open Terminal
-  - Open Disk Utility
-  - Plug in/turn on hard drive
-  - Unmount using Disk Utility (or using Terminal command ‘```umount```’)
-  - Make note of diskID:
-    - In Disk utility, click “info” or select the drive on the list and type ‘command+i’
-      - or using Terminal command ‘list’
-
-  - In Terminal, type, where “diskID” = the diskID you just found (i.e. disk1s2):
-    - ```Diskutil mount readOnly diskID```
-
-  - Your disk should be mounted read-only now
 
 #### Locate & Open QC log
 
