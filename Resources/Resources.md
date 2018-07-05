@@ -420,6 +420,20 @@ The Grep tool can be used for many things, including:
 
      *Volume must be made writeable (be sure to put back to Read Only!), and you must not have anything in it selected in Finder - best not to open it in finder at all.*
 
+### Mounting Drives Read-Only
+The most important thing about doing QC.
+
+  * Open Terminal
+  * Open Disk Utility
+  * Plug in/turn on hard drive
+  * Unmount using Disk Utility (or using Terminal command ‘umount’)
+  * Make note of diskID:
+    * In Disk utility, click “info” or select the drive on the list and type ‘command+i’
+      * or use Terminal command ‘list’
+  * In Terminal, type the following, where “diskID” = the diskID you just found (i.e. disk1s2):
+    * Diskutil mount readOnly diskID
+  * Your disk should be mounted read-only now
+
 
 ## Google Sheet formulas:
 
