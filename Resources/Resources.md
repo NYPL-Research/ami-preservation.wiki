@@ -421,7 +421,7 @@ The Grep tool can be used for many things, including:
      *Volume must be made writeable (be sure to put back to Read Only!), and you must not have anything in it selected in Finder - best not to open it in finder at all.*
 
 ### Mounting Drives Read-Only
-The most important thing about doing QC.
+The most important step during QC.
 
   * Open Terminal
   * Open Disk Utility
