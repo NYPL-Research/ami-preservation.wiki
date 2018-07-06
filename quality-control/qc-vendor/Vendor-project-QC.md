@@ -21,21 +21,13 @@ Our QC workflows vary slightly between Vendor and In-House deliverables, so the 
 For Vendor deliverables, QC is performed directly on hard-drives (with the exception of audio deliverables that can be migrated to our server and made accessible to the audio engineers).
 
 ### Mounting Drives Read-Only
-   The most important step during QC is to mount your drive(s) [Read-Only](https://github.com/NYPL/ami-preservation/wiki/Resources#mounting-drives-read-only)
+   The most important step during QC is to mount your drive(s) [Read-Only](https://github.com/NYPL/ami-preservation/wiki/Resources#mounting-drives-read-only).
 
 
 ### JSON Validation
 
-  - Run the following command(s) in Terminal to check if JSON is valid against schema
-    - ```cd path/to/ami-metadata```
-    - ```ajv validate -s path/to/versions/#.#/schema/digitized.json -r "versions/#.#/schema/*.json" -d "dir_of_bags/*/data/*/*.json"```
-    - Select entire output of validation and export as DRIVEID_jsonvalidationlog.txt into log folder
-    - ```grep -o -c -i -h -r invalid  path/to/ICC/Logs/Project/DRIVEID_jsonvalidationlog.txt```
-
-  - **JSON invalid?:**
-    - Run validation on individual failed files to retrieve specific errors and create a list to send failure report to vendor.  
-        - To check for further errors, you must copy the file, fix the first error on the copy version, and validate the copy to see if more errors pop up - the validator will fail a file at the first error it encounters and stop there.
-
+Run the following [command(s)](https://github.com/NYPL/ami-preservation/wiki/Resources/_edit#json-validation) in Terminal to check if JSON is valid against schema.
+   
 ### Media specification validation (MediaConch)
 
   - **Option A: (Mac only):** Use [MediaConch CLI](https://github.com/NYPL/ami-preservation/wiki/Resources/_edit#mediaconch) to ensure that files meet NYPL specifications.
