@@ -85,10 +85,10 @@ Run the following [command(s)](https://github.com/NYPL/ami-preservation/wiki/Res
     - Manually check 30sec sections at beginning, middle, end of each file.
         - Things to consider when working with audio files:  
             - No 5 second overlap between heads and tails of Parts or Regions;  
-              - Tip: _For a quick check of the entire drive for objects with Regions, grep the directory for “p01” or “r01”_
-              - Reversed content that was not transferred as a separate region
-          - Things to consider when working with video files :
-  - Service Copy plays and does not contain transcoding errors / is not corrupt.
+            - Tip: _For a quick check of the entire drive for objects with Regions, grep the directory for “p01” or “r01”_
+            - Reversed content that was not transferred as a separate region
+        - Things to consider when working with video files :
+             - Service Copy plays and does not contain transcoding errors / is not corrupt.
 
 #### Bags with Closed Caption files
 
