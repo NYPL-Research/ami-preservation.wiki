@@ -270,7 +270,7 @@
   - For more accurate confirmation of interlacing / Scan Type, use Ffmpeg - run the following command, which checks the field dominance of the first 1000 frames of video: ```ffmpeg -filter:v idet -frames:v 1000 -an -f rawvideo -y /dev/null -ipath/to/file.mov```
 
 
-## .DS_STORE Files
+## .DS_Store Files
 
 #### Prevent creation of .DS_Store files on network shares
 
