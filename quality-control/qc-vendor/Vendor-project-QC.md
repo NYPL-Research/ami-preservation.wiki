@@ -26,11 +26,11 @@ For Vendor deliverables, QC is performed directly on hard-drives (with the excep
 
 ### JSON Validation
 
-Run the following [command(s)](https://github.com/NYPL/ami-preservation/wiki/Resources/_edit#json-validation) in Terminal to check if JSON is valid against schema.
+Run the following [command(s)](https://github.com/NYPL/ami-preservation/wiki/Resources/_edit#json-validation) in Terminal to check if JSON is valid against the appropriate schema.
    
 ### Media specification validation (MediaConch)
 
-  - **Option A: (Mac only):** Use [MediaConch CLI](https://github.com/NYPL/ami-preservation/wiki/Resources/_edit#mediaconch) to ensure that files meet NYPL specifications.
+  - **Option A: (Mac only):** Use [MediaConch CLI](https://github.com/NYPL/ami-preservation/wiki/Resources/_edit#mediaconch) to ensure files meet NYPL specifications.
     
   - **Option B:** Use [MediaConch GUI](https://github.com/NYPL/ami-preservation/wiki/Resources/_edit#mediaconch) to check a selection of Preservation Master files, or a single file, against the NYPL PAMI Preservation Master policy.
 
@@ -77,17 +77,17 @@ Run the following [command(s)](https://github.com/NYPL/ami-preservation/wiki/Res
   - Open and inspect JSON file using a text-editor (Atom / Notepad / Text Edit etc.) to ensure that:
     - There is one JSON file for each digital asset created from a physical object
     - JSON files are named properly  
-    - all elements are properly structured
-    - all fields contain values (except “bibliographic date”, which is allowed to be left empty).
+    - All elements are properly structured
+    - All fields contain values (except “bibliographic date”, which is allowed to be left empty).
     - Technical characteristics/configurations noted in JSON make sense for what you are hearing / seeing. *Note:* if content quality is questionable, make sure to check whether item was cleaned/baked/in poor condition. This will give perspective on the quality of the file.
 
   - Check files for anomalies
     - Manually check 30sec sections at beginning, middle, end of each file.
-        - Audio things to look out for:  
-            - No 5sec overlap between heads and tails of Parts or Regions;  
+        - Things to consider when working with audio files:  
+            - No 5 second overlap between heads and tails of Parts or Regions;  
               - Tip: _For a quick check of the entire drive for objects with Regions, grep the directory for “p01” or “r01”_
               - Reversed content that was not transferred as a separate region
-          - Video things to look out for:
+          - Things to consider when working with video files :
   - Service Copy plays and does not contain transcoding errors / is not corrupt.
 
 #### Bags with Closed Caption files
