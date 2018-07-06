@@ -272,6 +272,23 @@
 
 ## .DS_STORE Files
 
+#### Prevent creation of .DS_Store files on network shares
+
+   **Run in Terminal:**
+   * `defaults write com.apple.desktopservices DSDontWriteNetworkStores -boolean true`
+
+   **Run to check if it worked:**
+   * `defaults read com.apple.desktopservices DSDontWriteNetworkStores`
+
+     Should return “true” or “1”
+
+#### Remove .DS_Store files
+
+   * `cd [path to volume you want to clean] [enter]`
+   * `find . -name '.DS_Store' -type f -delete [enter]`
+
+     *Volume must be made writeable (be sure to put back to Read Only!), and you must not have anything in it selected in Finder - best not to open it in finder at all.*
+
    * Disable .DS_Store files on MacOS El Capitan:
 
      http://pixelcog.com/blog/2016/disable-ds_store-in-el-capitan/
@@ -429,25 +446,6 @@ The Grep tool can be used for many things, including:
    * `grep -i -H -R "invalid" path/to/jsonvalidationlog.txt`
 
    * `grep -i -H -R "invalid" path/to/validationLogFile.log`
-
-### DS_Store Files
-
-#### Prevent creation of .DS_Store files on network shares
-
-   **Run in Terminal:**
-   * `defaults write com.apple.desktopservices DSDontWriteNetworkStores -boolean true`
-
-   **Run to check if it worked:**
-   * `defaults read com.apple.desktopservices DSDontWriteNetworkStores`
-
-     Should return “true” or “1”
-
-#### Remove .DS_Store files
-
-   * `cd [path to volume you want to clean] [enter]`
-   * `find . -name '.DS_Store' -type f -delete [enter]`
-
-     *Volume must be made writeable (be sure to put back to Read Only!), and you must not have anything in it selected in Finder - best not to open it in finder at all.*
 
 ### Mounting Drives Read-Only
 The most important step during QC.
