@@ -43,7 +43,7 @@ Run the following [command(s)](https://github.com/NYPL/ami-preservation/wiki/Res
     - The QC template has built-in formulas in the “list” tab.
         - Navigate to the “asset list” .csv file for the drive you are QCing.
         - Navigate to the “list” tab in your QC log
-        - **Select the proper cell for either Audio or Video media that you are importing data for (i.e. if you’re importing an AUDIO asset list, select the audio cell as instructed in the log).** _The two cell have different formulas applied for the different quotas we are meeting for audio vs. video data (5% audio vs. 10% video)_
+        - **Select the proper cell for either Audio or Video media that you are importing data for (i.e. if you’re importing an AUDIO asset list, select the audio cell as instructed in the log).** _The two cells have different formulas applied for the different quotas we are meeting for audio vs. video data (5% audio vs. 10% video)_
         - Once you’ve selected the cell, import _assetlist.csv_ into A1 of the “list” tab of the existing Google Sheets QC log (File>Import>Upload a file)  
             - Select **“Replace contents starting with selected cell”** and **“comma separated”** when the dialog window appears (because you are importing a .csv)
         - The line items will then be imported into the sheet, and the column next to it will generate a filtered list. This is your spot checking list.  
