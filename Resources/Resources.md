@@ -229,7 +229,13 @@
        ffmpeg -vsync 0 -i input_file -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=tff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg  -c:a copy output_file.mkv
        ```
 
-### Mediaconch
+### MediaConch
+
+- **Option A (Mac only):** Use Mediaconch CLI to ensure that files meet NYPL specifications
+    - Check that Mediaconch CLI is installed. If it is not, install it.
+    - If you’ve cloned the ami-tools Github repo, you can find all of NYPL’s Mediaconch Policies within the ami-files directory. Otherwise, they can be found on ICC.
+    - Basic terminology is to use the “find” command to locate the type of file you’ll be cross-checking against the policy (.mkv, .wav, etc.), and then applying the relevant MediaConch policy. Open Terminal to run the following commands for the specific media type & file roles you are inspecting
+    - The CLI report is output as a .csv file. Move this file into the log folder for the batch your are reviewing.
    * The Mediaconch GUI should be downloaded for checking individual files and for general purposes.
 
 #### Mediaconch Command-line
@@ -240,6 +246,29 @@
    | Video | SC | <ul> <li> `cd /Volume/DRIVEID/` </ul> </li> <ul> <li> `find ./ -name "*.mp4" -exec mediaconch -p path/to/video_SC_policy.xml "{}" \; > path/to/ICC/DRIVEID_Medicaconch_SCs.csv` </ul> </li> |
    | Audio | PM | <ul> <li> `cd /Volume/DRIVEID/` </ul> </li> <ul> <li> `find ./ -name "*_pm.wav" -exec mediaconch -p path/to/audio_PM_policy.xml "{}" \; > path/to/ICC/DRIVEID_Medicaconch_PMs.csv` </ul> </li> |
    | Audio | EM | <ul> <li> `cd /Volume/DRIVEID/` </ul> </li> <ul> <li> `find ./ -name "*_em.wav" -exec mediaconch -p path/to/audio_EM_policy.xml "{}" \; > path/to/ICC/DRIVEID_Medicaconch_EMs.csv` </ul> </li> |
+
+- **Option B:** Use MediaConch GUI to check a selection of Preservation Master files, or a single file, against the NYPL PAMI Preservation Master policy.Under “Check Files”:
+    - Select the NYPL Policy from the drop down list for the appropriate media type you are inspecting (analog / digital, audio / video)
+    - Select Display MediaConch HTML
+    - Choose Files: Select multiple PMs all at once &gt; done
+    - Click “Check Files” on the ‘Checker’ interface
+    - Adjust the number of items viewed in the list to 100 (upper left hand corner of results)
+#### MediaConch Failures Procedure
+
+  - CLI: _TBD_
+    - Review the JSON metadata for the files to see if there are attributes of the file or source object that would require you to use a different policy for those specific Preservation Master files.
+    - If there definitely is something wrong with the file, if it is critical and appears systematic, notify vendor immediately to prevent creation of more bad files. If it seems like a one-off, make note of it in the log and save for the full QC report on the entire shipment/invoice.
+
+  - GUI:
+    - Under “Results”, VIEW the report by clicking the ```[[SYMBOL GOES HERE]]``` symbol in the column under “Policy”. You can display the report in different formats using the “Display” drop down menu provided in the viewing window. MediaConch Text / HTML are easiest on the eyes.
+
+**MEDIACONCH SCREENSHOT GOES HERE**
+
+*Media Conch GUI, with PAMI Policy & “Download policy report” bubble showing.*
+
+  - *Note on MediaConch limitations & Interlacing* MediaInfo does not always adequately report all characteristics of a file (or may report them incorrectly). If a file fails, review the report to see why it failed. Investigate and determine whether there is actually something wrong with the file, or just a flaw / glitch with the software / policy.
+  - For more accurate confirmation of interlacing / Scan Type, use Ffmpeg - run the following command, which checks the field dominance of the first 1000 frames of video: ```ffmpeg -filter:v idet -frames:v 1000 -an -f rawvideo -y /dev/null -ipath/to/file.mov```
+
 
 ## .DS_STORE Files
 
