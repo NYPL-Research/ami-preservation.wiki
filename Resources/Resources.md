@@ -394,6 +394,20 @@ Occasionally, this will result in an “argument list too long” error (mostly 
 
    The following commands come in handy when troubleshooting specific errors, json failures, or preparing a machine for doing QC work.
 
+### Mounting Drives Read-Only
+The most important step during QC.
+
+  * Open Terminal
+  * Open Disk Utility
+  * Plug in/turn on hard drive
+  * Unmount using Disk Utility (or using Terminal command ‘umount’)
+  * Make note of diskID:
+    * In Disk utility, click “info” or select the drive on the list and type ‘command+i’
+      * or use Terminal command ‘list’
+  * In Terminal, type the following, where “diskID” = the diskID you just found (i.e. disk1s2):
+    * Diskutil mount readOnly diskID
+  * Your disk should be mounted read-only now
+
 ### Creating New HDmanifests
 
    These commands will create manifests for all files, excluding all subdirectories and BagIt related files. You can add/remove file types within the `-iname` flags to include or exclude other types.
@@ -446,21 +460,6 @@ The Grep tool can be used for many things, including:
    * `grep -i -H -R "invalid" path/to/jsonvalidationlog.txt`
 
    * `grep -i -H -R "invalid" path/to/validationLogFile.log`
-
-### Mounting Drives Read-Only
-The most important step during QC.
-
-  * Open Terminal
-  * Open Disk Utility
-  * Plug in/turn on hard drive
-  * Unmount using Disk Utility (or using Terminal command ‘umount’)
-  * Make note of diskID:
-    * In Disk utility, click “info” or select the drive on the list and type ‘command+i’
-      * or use Terminal command ‘list’
-  * In Terminal, type the following, where “diskID” = the diskID you just found (i.e. disk1s2):
-    * Diskutil mount readOnly diskID
-  * Your disk should be mounted read-only now
-
 
 ## Google Sheet formulas:
 
