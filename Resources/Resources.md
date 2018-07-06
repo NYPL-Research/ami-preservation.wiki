@@ -231,14 +231,14 @@
 
 ### MediaConch
 
-- **Option A (Mac only):** Use Mediaconch CLI to ensure that files meet NYPL specifications
-    - Check that Mediaconch CLI is installed. If it is not, install it.
-    - If you’ve cloned the ami-tools Github repo, you can find all of NYPL’s Mediaconch Policies within the ami-files directory. Otherwise, they can be found on ICC.
-    - Basic terminology is to use the “find” command to locate the type of file you’ll be cross-checking against the policy (.mkv, .wav, etc.), and then applying the relevant MediaConch policy. Open Terminal to run the following commands for the specific media type & file roles you are inspecting
-    - The CLI report is output as a .csv file. Move this file into the log folder for the batch your are reviewing.
-   * The Mediaconch GUI should be downloaded for checking individual files and for general purposes.
+- **Option A (Mac only):** Use MediaConch CLI to ensure that files meet NYPL specifications
+    - Check that MediaConch CLI is installed. If it is not, install it.
+    - If you’ve cloned the ami-tools Github repo, you can find all of NYPL’s MediaConch Policies within the ami-files directory. Otherwise, they can be found on ICC.
+    - Basic terminology is to use the “find” command to locate the type of file you’ll be cross-checking against the policy (.mkv, .wav, etc.), and then applying the relevant MediaConch policy. Open Terminal to run the following commands for the specific media type & file roles you are inspecting.
+    - The CLI report is output as a .csv file. Move this file into the log folder for the batch you are reviewing.
+   * The MediaConch GUI should be downloaded for checking individual files and for general purposes.
 
-#### Mediaconch Command-line
+#### MediaConch Command-line
 
    | Media Type | File Role | Commands |
    |------------|:---------:|:---------|
