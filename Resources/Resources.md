@@ -284,6 +284,20 @@
         - Copy/Paste Special>”Paste values only” the list of filtered Primary IDs into the “QClog” tab, in the Primary ID column. Do this for one media type at a time. (i.e. if there are both audio and video assets on a single drive, first copy the audio items list, then copy the video items list below it.
     - Proceed with spot checking.
 
+### Content Inspection
+
+#### General Overview
+
+  - Content inspection can be completed either on ICC or on the drive.  
+    - **On ICC:** _make sure your machine is not going to create DS_Store files or Thumbs.db files inside bags._  
+      - Locate the directory that contains batch to QC in the 3_Ready_To_QC folder, if assigned by MPA.
+      - Follow the below instructions (skip “Mount Read Only” section)
+
+      - **On Hard Drive:** _Mount Drive Read Only_ before opening any directories, and follow the below instructions
+
+  - Software requirements:
+    - Text editor (Atom, Text Edit, Notepad all equally fine)
+    - VLC
 
 
 ## .DS_Store Files
