@@ -53,26 +53,7 @@ Content inspection can be completed either on ICC or on the drive by following [
 
 #### Spot Checking Content & JSON
 
-  - Open and inspect JSON file using a text-editor (Atom / Notepad / Text Edit etc.) to ensure that:
-    - There is one JSON file for each digital asset created from a physical object
-    - JSON files are named properly  
-    - All elements are properly structured
-    - All fields contain values (except “bibliographic date”, which is allowed to be left empty).
-    - Technical characteristics/configurations noted in JSON make sense for what you are hearing / seeing. *Note:* if content quality is questionable, make sure to check whether item was cleaned/baked/in poor condition. This will give perspective on the quality of the file.
-
-  - Check files for anomalies
-    - Manually check 30sec sections at beginning, middle, end of each file.
-        - Things to consider when working with audio files:  
-            - No 5 second overlap between heads and tails of Parts or Regions;  
-            - Tip: _For a quick check of the entire drive for objects with Regions, grep the directory for “p01” or “r01”_
-            - Reversed content that was not transferred as a separate region
-        - Things to consider when working with video files :
-             - Service Copy plays and does not contain transcoding errors / is not corrupt.
-
-#### Bags with Closed Caption files
-
-  - PM files should be accompanied by an .srt file, playable via VLC
-  - SC files should have embedded captions, visible in VLC (you may need to activate them from VLC’s menu)
+ Use a text-editor (Atom / Notepad / Text Edit etc.) to [open and inspect](https://github.com/NYPL/ami-preservation/wiki/Resources#spot-checking-content--json) JSON files.
 
 #### Logging QC Failures & Flags
 
