@@ -57,30 +57,9 @@ Content inspection can be completed either on ICC or on the drive by following [
 
 #### Logging QC Failures & Flags
 
-  - Use the Definitions below to review and mark-off the items listed in the QC log.
-  - **Be as concise as possible when noting questions and errors, so MPA does not have to double-check or clarify with you before compiling notes for Vendors.**
-  - Feel free to add rows for additional assets if you encounter more errors when troubleshooting. Rows are ‘per bag’.  
-  - When QC is complete, send an email to notify MPA / Asst Mgr. that there are some items to review. They will compile all notes for a shipment into a single email and communicate to the vendor. **Note:** Try to troubleshoot errors to make sure you’re not missing something about the nature of the tape that would impact the quality or structure of the file or metadata, e.g. if it was a very poor quality tape and they baked it twice and cleaned it and tried it on multiple machines.
+Use [this](https://github.com/NYPL/ami-preservation/wiki/Resources#logging-qc-failures--flags) of definitions to review and mark-off the items listed in the QC log.
 
-##### Definitions
-
-  - *Question:* A question which will help determine whether an item should be reworked or not. Example:
-    - Freeze frame at the head of the Preservation Master, not noted in the JSON signalNotes. Is this freeze-frame recorded in on-tape?
-
-  - *Flag:* A moderate or minor error that is concerning but that DOES NOT require rework, but does require. Examples:
-    - An audio Edit Master was not levelled-out. The volume level is the same as the Preservation Master, which is lower than the ideal listening volume.
-    - Audio channels in a video Service Copy were not mixed down the audio from the single channel audible in the Preservation Master, so Service Copy only has one channel of audible content.
-
-  - *Fail:* A severe, systematic, or critical error that you think will most likely require retransfer, updating of metadata, and/or rebagging. Examples:  
-    - The metadata for a video asset describes audible content, but the Preservation Master and Service Copy do not have audio.  
-    - An audio asset appears to sound entirely backwards (reversed content on a single face -f01 -was not split out into a separate Face -f02-)
-
-  - *Pass* No errors, or any errors listed in the notes are inconsequential, inherent to tape, or only included as supplemental information for future cataloger inquiries.
-##### Urgent / Systematic errors
-
-- If you notice that there is something consistently and terribly wrong with many files in a row, please notify MPA / Asst. Mgr immediately so we can notify vendor and avoid replicating the error in future deliverables ASAP. _(e.g. the ’barcode’ field in the JSON files is consistently “000000000”, or the ‘duration’ values are all wrong, or every value for ‘filename’ is the same across an entire batch.)_
-
-#### Media Ingest Preparation
+  #### Media Ingest Preparation
 
 - Make sure all logs are stored on ICC
 - Update STATS 3
