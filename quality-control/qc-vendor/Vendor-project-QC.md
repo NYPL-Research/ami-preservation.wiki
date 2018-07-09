@@ -36,13 +36,11 @@ Run the following [command(s)](https://github.com/NYPL/ami-preservation/wiki/Res
 
 
 ### Generating a QC list
-Use Terminal to generate a QC list for each drive you are QCing by following [these](https://github.com/NYPL/ami-preservation/wiki/Resources#generating-a-qc-list) steps.
+Use Terminal to generate a QC list for each drive you are QCing by following the steps outlined [here](https://github.com/NYPL/ami-preservation/wiki/Resources#generating-a-qc-list).
 
 ### Content Inspection
 
-#### General Overview
-
-Content inspection can be completed either on ICC or on the drive by following [these](https://github.com/NYPL/ami-preservation/wiki/Resources#content-inspection) steps.  
+Content inspection can be completed either on ICC or on the drive by following the steps outlined [here](https://github.com/NYPL/ami-preservation/wiki/Resources#content-inspection).  
  
 #### Locate & Open QC log
 
