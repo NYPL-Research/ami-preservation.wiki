@@ -269,6 +269,22 @@
   - *Note on MediaConch limitations & Interlacing* MediaInfo does not always adequately report all characteristics of a file (or may report them incorrectly). If a file fails, review the report to see why it failed. Investigate and determine whether there is actually something wrong with the file, or just a flaw / glitch with the software / policy.
   - For more accurate confirmation of interlacing / Scan Type, use Ffmpeg - run the following command, which checks the field dominance of the first 1000 frames of video: ```ffmpeg -filter:v idet -frames:v 1000 -an -f rawvideo -y /dev/null -ipath/to/file.mov```
 
+### Generating a QC list
+
+  - ```Cd /path/to/Audio``` or Video directory
+  - ```ls Audio/Video &gt; path/to/log/folder/batchID_assetlist.csv```
+  - [Import csv into google sheets qc log created from template:]
+    - The QC template has built-in formulas in the “list” tab.
+        - Navigate to the “asset list” .csv file for the drive you are QCing.
+        - Navigate to the “list” tab in your QC log
+        - **Select the proper cell for either Audio or Video media that you are importing data for (i.e. if you’re importing an AUDIO asset list, select the audio cell as instructed in the log).** _The two cells have different formulas applied for the different quotas we are meeting for audio vs. video data (5% audio vs. 10% video)_
+        - Once you’ve selected the cell, import _assetlist.csv_ into A1 of the “list” tab of the existing Google Sheets QC log (File>Import>Upload a file)  
+            - Select **“Replace contents starting with selected cell”** and **“comma separated”** when the dialog window appears (because you are importing a .csv)
+        - The line items will then be imported into the sheet, and the column next to it will generate a filtered list. This is your spot checking list.  
+        - Copy/Paste Special>”Paste values only” the list of filtered Primary IDs into the “QClog” tab, in the Primary ID column. Do this for one media type at a time. (i.e. if there are both audio and video assets on a single drive, first copy the audio items list, then copy the video items list below it.
+    - Proceed with spot checking.
+
+
 
 ## .DS_Store Files
 
