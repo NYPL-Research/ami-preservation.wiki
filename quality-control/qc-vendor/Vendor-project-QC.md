@@ -36,7 +36,7 @@ Run the following [command(s)](https://github.com/NYPL/ami-preservation/wiki/Res
 
 
 ### Generating a QC list
-Use Terminal to generate a QC list for each drive you are QCing by following these [steps](https://github.com/NYPL/ami-preservation/wiki/Resources#generating-a-qc-list).
+Use Terminal to generate a QC list for each drive you are QCing by following [these](https://github.com/NYPL/ami-preservation/wiki/Resources#generating-a-qc-list) steps.
 
 ### Content Inspection
 
