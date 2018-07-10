@@ -55,19 +55,10 @@ Content inspection can be completed either on ICC or on the drive by following t
 
 #### Logging QC Failures & Flags
 
-Use [this](https://github.com/NYPL/ami-preservation/wiki/Resources#logging-qc-failures--flags) of definitions to review and mark-off the items listed in the QC log.
+Use [this](https://github.com/NYPL/ami-preservation/wiki/Resources#logging-qc-failures--flags) list of definitions to review and mark-off the items listed in the QC log.
 
-  #### Media Ingest Preparation
-
-- Make sure all logs are stored on ICC
-- Update STATS 3
-- Move Trello card to proper list - Passed QC / Hold for Vendor Response (if flags / fails)
-- Store drive on proper shelf in C10:
-  - Shelf 1 = there is a “Passed QC” level in here
-  - Shelf 9 = there is a “Hold for Vendor response” level in here.  
-  - _Alternatively, give the drive back to the MPA / Asst. Mgr. or leave it on their desk and send an email._
-
-[QC complete! - if there are failures, all failures in an entire shipment will be combined and sent as a single email; report them to the MPA]
+#### Media Ingest Preparation
+Follow these [steps](https://github.com/NYPL/ami-preservation/wiki/Resources#media-ingest-preparation) to prepare media for ingest. 
 
 ## In-House Deliverables
 
