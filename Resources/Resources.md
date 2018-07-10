@@ -309,13 +309,15 @@
     - All fields contain values (except “bibliographic date”, which is allowed to be left empty).
     - Technical characteristics/configurations noted in JSON make sense for what you are hearing / seeing. *Note:* if content quality is questionable, make sure to check whether item was cleaned/baked/in poor condition. This will give perspective on the quality of the file.
 
-  - Check files for anomalies
+ - Check files for anomalies
     - Manually check 30sec sections at beginning, middle, end of each file.
+
         - Things to consider when working with audio files:  
-            - No 5 second overlap between heads and tails of Parts or Regions;  
-            - Tip: _For a quick check of the entire drive for objects with Regions, grep the directory for “p01” or “r01”_
+            - No 5 second overlap between heads and tails of Parts or Regions  
             - Reversed content that was not transferred as a separate region
-        - Things to consider when working with video files :
+            - Tip: _For a quick check of the entire drive for objects with Regions, grep the directory for “p01” or “r01”_
+        
+        - Things to consider when working with video files:
              - Service Copy plays and does not contain transcoding errors / is not corrupt.
 
 #### Logging QC Failures & Flags
@@ -538,9 +540,9 @@ The most important step during QC.
 
 The Grep tool can be used for many things, including:
    * Parsing the ‘Logs’ folder on ICC to find the drive that contains a certain Bag
-   * Doing mass fixes on specific errors that are recurring
-   * Identifying whether all files with a known error to make a list of things to fix / get rework for.
-
+   * Doing mass fixes on specific recurring errors 
+   * Identifying all files with a known error, to make a list of things to fix / rework
+   
    `grep -i -H -R "someString" Volumes/HardDrive/*/*/data/*/*.json`
 
    OR
