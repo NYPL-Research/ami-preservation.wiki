@@ -29,11 +29,7 @@ For Vendor deliverables, QC is performed directly on hard-drives (with the excep
 Run the following [command(s)](https://github.com/NYPL/ami-preservation/wiki/Resources/_edit#json-validation) in Terminal to check if JSON is valid against the appropriate schema.
    
 ### Media specification validation (MediaConch)
-
-  - **Option A: (Mac only):** Use [MediaConch CLI](https://github.com/NYPL/ami-preservation/wiki/Resources/_edit#mediaconch) to ensure files meet NYPL specifications.
-    
-  - **Option B:** Use [MediaConch GUI](https://github.com/NYPL/ami-preservation/wiki/Resources/_edit#mediaconch) to check a selection of Preservation Master files, or a single file, against the NYPL PAMI Preservation Master policy.
-
+Use either [MediaConch CLI](https://github.com/NYPL/ami-preservation/wiki/Resources#mediaconch) or [MediaConch GUI](https://github.com/NYPL/ami-preservation/wiki/Resources#mediaconch) to make sure files meet NYPL specifications. 
 
 ### Generating a QC list
 Use Terminal to generate a QC list for each drive you are QCing by following the steps outlined [here](https://github.com/NYPL/ami-preservation/wiki/Resources#generating-a-qc-list).
