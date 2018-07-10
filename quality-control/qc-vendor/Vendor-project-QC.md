@@ -26,7 +26,7 @@ For Vendor deliverables, QC is performed directly on hard-drives (with the excep
 
 ### JSON Validation
 
-Run the following [command(s)](https://github.com/NYPL/ami-preservation/wiki/Resources/_edit#json-validation) in Terminal to check if JSON is valid against the appropriate schema.
+Run the following [command(s)](https://github.com/NYPL/ami-preservation/wiki/Resources#json-validation) in Terminal to check if JSON is valid against the appropriate schema.
    
 ### Media specification validation (MediaConch)
 Use either [MediaConch CLI](https://github.com/NYPL/ami-preservation/wiki/Resources#mediaconch) or [MediaConch GUI](https://github.com/NYPL/ami-preservation/wiki/Resources#mediaconch) to make sure files meet NYPL specifications. 
