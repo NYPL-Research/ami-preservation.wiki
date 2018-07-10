@@ -540,7 +540,7 @@ The most important step during QC.
 
 The Grep tool can be used for many things, including:
    * Parsing the ‘Logs’ folder on ICC to find the drive that contains a certain Bag
-   * Doing mass fixes on specific recurring errors 
+   * Performing mass fixes on specific recurring errors 
    * Identifying all files with a known error, to make a list of things to fix / rework
    
    `grep -i -H -R "someString" Volumes/HardDrive/*/*/data/*/*.json`
