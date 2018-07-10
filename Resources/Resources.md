@@ -288,16 +288,17 @@
 
 #### General Overview
 
-  - Content inspection can be completed either on ICC or on the drive.  
-    - **On ICC:** _make sure your machine is not going to create DS_Store files or Thumbs.db files inside bags._  
+- Software requirements:
+    - Text editor (Atom, Text Edit, Notepad all equally fine)
+    - VLC
+
+ 
+- Content inspection can be completed either on ICC or on the drive.  
+   - **On ICC:** _make sure your machine is not going to create DS_Store files or Thumbs.db files inside bags._  
       - Locate the directory that contains batch to QC in the 3_Ready_To_QC folder, if assigned by MPA.
       - Follow the below instructions (skip “Mount Read Only” section)
 
-      - **On Hard Drive:** _Mount Drive Read Only_ before opening any directories, and follow the below instructions
-
-  - Software requirements:
-    - Text editor (Atom, Text Edit, Notepad all equally fine)
-    - VLC
+    - **On Hard Drive:** _Mount Drive Read Only_ before opening any directories, and follow the below instructions
 
 #### Spot Checking Content & JSON
 
