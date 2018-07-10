@@ -342,6 +342,19 @@ Use the Definitions below to review and mark-off the items listed in the QC log.
 
 - If you notice that there is something consistently and terribly wrong with many files in a row, please notify MPA / Asst. Mgr immediately so we can notify vendor and avoid replicating the error in future deliverables ASAP. _(e.g. the ’barcode’ field in the JSON files is consistently “000000000”, or the ‘duration’ values are all wrong, or every value for ‘filename’ is the same across an entire batch.)_
 
+#### Media Ingest Preparation
+
+- Make sure all logs are stored on ICC
+- Update STATS 3
+- Move Trello card to proper list - Passed QC / Hold for Vendor Response (if flags / fails)
+- Store drive on proper shelf in C10:
+  - Shelf 1 = there is a “Passed QC” level in here
+  - Shelf 9 = there is a “Hold for Vendor response” level in here.  
+  - _Alternatively, give the drive back to the MPA / Asst. Mgr. or leave it on their desk and send an email._
+
+[QC complete! - if there are failures, all failures in an entire shipment will be combined and sent as a single email; report them to the MPA]
+
+
 ## .DS_Store Files
 
 #### Prevent creation of .DS_Store files on network shares
