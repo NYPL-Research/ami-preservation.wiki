@@ -207,12 +207,12 @@
    * In-house Audio Edit Master > AWS Audio Edit Master / Service Copy (audio as mp4):
      * *[individual file version]*:
        ```
-       ffmpeg -i path/to/input_em.wav -c:a aac -b:a 128k -dither_method rectangular -ar 44100 path/to/name-of-output_em.mp4
+       ffmpeg -i path/to/input_em.wav -c:a aac -b:a 192k -dither_method rectangular -ar 44100 path/to/name-of-output_em.mp4
        ```
 
      * *[directory of files version]*:
        ```
-       for file in *wav ; do ffmpeg -i "$file" -c:a aac -b:a 128k -dither_method rectangular -ar 44100 "${file%.*}_sc.mp4" ; done
+       for file in *wav ; do ffmpeg -i "$file" -c:a aac -b:a 192k -dither_method rectangular -ar 44100 "${file%.*}.mp4" ; done
        ```
 
 #### **Video**
