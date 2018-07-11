@@ -420,7 +420,7 @@ Use the Definitions below to review and mark-off the items listed in the QC log.
    * PAL
 
        ```
-       for file in *.mov ; do ffmpeg -i "$file" -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=bff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -c:a copy "${file%.*}.mkv" ; done
+       for file in *.mov ; do ffmpeg -i "$file" -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=tff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -c:a copy "${file%.*}.mkv" ; done
        ```
 
 **To make an MP4:**
