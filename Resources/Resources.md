@@ -215,20 +215,6 @@
        for file in *wav ; do ffmpeg -i "$file" -c:a aac -b:a 192k -dither_method rectangular -ar 44100 "${file%.*}.mp4" ; done
        ```
 
-#### **Video**
-
-   For converting Quicktime/Uncompressed to MKV/FFV1:
-
-   * **NTSC**
-       ```
-       ffmpeg -vsync 0 -i input_file -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bb -vf setfield=bff,setdar=4/3 -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -c:a copy output_file.mkv
-       ```
-
-   * **PAL**
-       ```
-       ffmpeg -vsync 0 -i input_file -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=tff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg  -c:a copy output_file.mkv
-       ```
-
 ### MediaConch
 
 - **Option A (Mac only):** Use MediaConch CLI to ensure that files meet NYPL specifications
@@ -400,13 +386,13 @@ Use the Definitions below to review and mark-off the items listed in the QC log.
    * NTSC
 
      ```
-     ffmpeg -i input_file -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bb -vf setfield=bff,setdar=4/3 -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -c:a copy output_file.mkv
+     ffmpeg -i input_file -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=bff,setdar=4/3 -color_primaries smpte170m -color_range tv -color_trc bt709 -colorspace smpte170m -c:a copy output_file.mkv
      ```
 
    * PAL
 
      ```
-     ffmpeg -i input_file -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=tff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -c:a copy output_file.mkv
+     ffmpeg -i input_file -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order tb -vf setfield=tff,setdar=4/3 -color_primaries bt470bg -color_range tv -color_trc bt709 -colorspace bt470bg -c:a copy output_file.mkv
      ```
 
 **Batch version:**
@@ -414,13 +400,13 @@ Use the Definitions below to review and mark-off the items listed in the QC log.
    * NTSC:
 
        ```
-       for file in *.mov ; do ffmpeg -i "$file" -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bb -vf setfield=bff,setdar=4/3 -color_primaries smpte170m -color_trc bt709 -colorspace smpte170m -c:a copy "${file%.*}.mkv" ; done
+       for file in *.mov ; do ffmpeg -i "$file" -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=bff,setdar=4/3 -color_primaries smpte170m -color_range tv -color_trc bt709 -colorspace smpte170m -c:a copy "${file%.*}.mkv" ; done
        ```
 
    * PAL
 
        ```
-       for file in *.mov ; do ffmpeg -i "$file" -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order bt -vf setfield=tff,setdar=4/3 -color_primaries bt470bg -color_trc bt709 -colorspace bt470bg -c:a copy "${file%.*}.mkv" ; done
+       for file in *.mov ; do ffmpeg -i "$file" -map 0 -dn -c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slicecrc 1 -slices 24 -field_order tb -vf setfield=tff,setdar=4/3 -color_primaries bt470bg -color_range tv -color_trc bt709 -colorspace bt470bg -c:a copy "${file%.*}.mkv" ; done
        ```
 
 **To make an MP4:**
