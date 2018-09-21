@@ -96,23 +96,22 @@ See [PAMI Tools List ](https://docs.google.com/a/nypl.org/document/d/12RUhtvKYv6
 ### IF AND ONLY IF ALL IS GOOD....Then:
 
 ### 7. Move JSON to ICC (must be connected to ICC):
-```find /Volumes/DRIVE-ID/ -name '*.json' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';'```
+* ```find /Volumes/DRIVE-ID/ -name '*.json' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';'```
 
 ### 8. Move IMAGES to ICC 
 * must be connected to ICC
 * Note: below is 2 scripts linked with '&&' - be sure to update drive ID for both paths:
 
-```find /Volumes/DRIVE-ID/ -name '*.JPG' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';' && find /Volumes/DRIVE-ID/ -name '*.jpg' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/Asset_Images ';'```
+* ```find /Volumes/DRIVE-ID/ -name '*.JPG' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';' && find /Volumes/DRIVE-ID/ -name '*.jpg' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/Asset_Images ';' ```
 
 
 ### 9. Pull MediaInfo & move the resulting mediainfo.csv log into Log folder on ICC
 
-```python3 /path/to/ami-preservation/pami_scripts/pull_mediainfo.py -d /Volumes/NYPl_18555 -o /path/to/destination/folder/DRIVE-ID_mediainfo.csv```
+* ```python3 /path/to/ami-preservation/pami_scripts/pull_mediainfo.py -d /Volumes/NYPl_18555 -o /path/to/destination/folder/DRIVE-ID_mediainfo.csv```
 
 ### 10. Lastly ...
 * Copy all the "...HDmanifest.xls" files on each vendor drive into log folder on ICC
 * Create QC log Google Sheet & lists for manual QC
 * Link qc log to Trello Card
 * Perform manual QC (1min @ beginning, middle, end of each file)
-
 
