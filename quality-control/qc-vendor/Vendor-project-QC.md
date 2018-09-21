@@ -73,45 +73,43 @@ See [PAMI Tools List ](https://docs.google.com/a/nypl.org/document/d/12RUhtvKYv6
 
 # QC Cheat-Sheet / Step-by-step
 
-# Quality Control Cheat Sheet / Step-By-Step
+### 1. Create Database records (Work Order, HD)
+### 2. Create Log folders on iCC (label dir's with work order ID)
+### 3. Create Trello Cards (label with work order ID)
 
-## 1. Create Database records (Work Order, HD)
-## 2. Create Log folders on iCC (label dir's with work order ID)
-## 3. Create Trello Cards (label with work order ID)
-
-## 4. Validate JSON:
+### 4. Validate JSON:
 ```ajv validate -s /path/to/ami-metadata/versions/2.0/schema/digitized.json -r "/path/to/ami-metadata/versions/2.0/schema/*.json" -d "/Volumes/DRIVE-ID/*/*/data/*/*.json"```
 
-## 5. MediaConch 
+### 5. MediaConch 
 ```cd /Volumes/DRIVE-ID/```
 
-### VIDEO
+#### VIDEO
 ```/Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_videoAnalogPM.sh && /Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_videoAnalogSC.sh```
 
-### AUDIO
+#### AUDIO
 ```cd /Volumes/DRIVE-ID	```	
 ```Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_audioAnalog.sh```
 
-## 6. Valdate Bags Over Night 
+### 6. Valdate Bags Over Night 
 ```cd path/to/dir/of/bags && path/to/validate_bags.sh```
 
-## IF AND ONLY IF ALL IS GOOD....Then:
+### IF AND ONLY IF ALL IS GOOD....Then:
 
-## 7. Move JSON to ICC (must be connected to ICC):
+### 7. Move JSON to ICC (must be connected to ICC):
 ```find /Volumes/DRIVE-ID/ -name '*.json' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';'```
 
-## 8. Move IMAGES to ICC 
+### 8. Move IMAGES to ICC 
 * must be connected to ICC
 * Note: below is 2 scripts linked with '&&' - be sure to update drive ID for both paths:
 
 ```find /Volumes/DRIVE-ID/ -name '*.JPG' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';' && find /Volumes/DRIVE-ID/ -name '*.jpg' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/Asset_Images ';'```
 
 
-## 9. Pull MediaInfo & move the resulting mediainfo.csv log into Log folder on ICC
+### 9. Pull MediaInfo & move the resulting mediainfo.csv log into Log folder on ICC
 
 ```python3 /path/to/ami-preservation/pami_scripts/pull_mediainfo.py -d /Volumes/NYPl_18555 -o /path/to/destination/folder/DRIVE-ID_mediainfo.csv```
 
-## 10. Lastly ...
+### 10. Lastly ...
 * Copy all the "...HDmanifest.xls" files on each vendor drive into log folder on ICC
 * Create QC log Google Sheet & lists for manual QC
 * Link qc log to Trello Card
