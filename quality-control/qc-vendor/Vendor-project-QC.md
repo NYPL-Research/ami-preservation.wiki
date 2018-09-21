@@ -81,12 +81,12 @@ See [PAMI Tools List ](https://docs.google.com/a/nypl.org/document/d/12RUhtvKYv6
 ```
 ajv validate -s /path/to/ami-metadata/versions/2.0/schema/digitized.json -r "/path/to/ami-metadata/versions/2.0/schema/*.json" -d "/Volumes/DRIVE-ID/*/*/data/*/*.json"
 ```
-/*then...*
+
 ### 5. MediaConch
 ```
 cd /Volumes/DRIVE-ID/
 ```
-
+*then...*
 #### VIDEO
 ```
 /Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_videoAnalogPM.sh && /Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_videoAnalogSC.sh
