@@ -26,9 +26,9 @@ For Vendor deliverables, QC is performed directly on hard-drives (with the excep
 ### JSON Validation
 
 Run the following [command(s)](https://github.com/NYPL/ami-preservation/wiki/Resources#json-validation) in Terminal to check if JSON is valid against the appropriate schema.
-   
+
 ### Media specification validation (MediaConch)
-Use either [MediaConch CLI](https://github.com/NYPL/ami-preservation/wiki/Resources#mediaconch) or [MediaConch GUI](https://github.com/NYPL/ami-preservation/wiki/Resources#mediaconch) to make sure files meet NYPL specifications. 
+Use either [MediaConch CLI](https://github.com/NYPL/ami-preservation/wiki/Resources#mediaconch) or [MediaConch GUI](https://github.com/NYPL/ami-preservation/wiki/Resources#mediaconch) to make sure files meet NYPL specifications.
 
 ### Generating a QC list
 Use Terminal to generate a QC list for each drive you are QCing by following the steps outlined [here](https://github.com/NYPL/ami-preservation/wiki/Resources#generating-a-qc-list).
@@ -36,7 +36,7 @@ Use Terminal to generate a QC list for each drive you are QCing by following the
 ### Content Inspection
 
 Content inspection can be completed either on ICC or on the drive by following the steps outlined [here](https://github.com/NYPL/ami-preservation/wiki/Resources#content-inspection).  
- 
+
 #### Locate & Open QC log
 
 **Each QC log should be easily found linked in Google Drive as an** _attachment in the Trello Card for the batch you are inspecting._ **If not, check with MPA.** _Tip: you can search for the drive ID / work order ID in the Trello search box._
@@ -53,7 +53,7 @@ Content inspection can be completed either on ICC or on the drive by following t
 Use [this](https://github.com/NYPL/ami-preservation/wiki/Resources#logging-qc-failures--flags) list of definitions to review and mark-off the items listed in the QC log.
 
 #### Media Ingest Preparation
-Follow these [steps](https://github.com/NYPL/ami-preservation/wiki/Resources#media-ingest-preparation) to prepare media for ingest. 
+Follow these [steps](https://github.com/NYPL/ami-preservation/wiki/Resources#media-ingest-preparation) to prepare media for ingest.
 
 ## In-House Deliverables
 
@@ -78,40 +78,66 @@ See [PAMI Tools List ](https://docs.google.com/a/nypl.org/document/d/12RUhtvKYv6
 ### 3. Create Trello Cards (label with work order ID)
 
 ### 4. Validate JSON:
-```ajv validate -s /path/to/ami-metadata/versions/2.0/schema/digitized.json -r "/path/to/ami-metadata/versions/2.0/schema/*.json" -d "/Volumes/DRIVE-ID/*/*/data/*/*.json"```
+*
+```
+ajv validate -s /path/to/ami-metadata/versions/2.0/schema/digitized.json -r "/path/to/ami-metadata/versions/2.0/schema/*.json" -d "/Volumes/DRIVE-ID/*/*/data/*/*.json"
+```
 
-### 5. MediaConch 
-```cd /Volumes/DRIVE-ID/```
+### 5. MediaConch
+*
+```
+cd /Volumes/DRIVE-ID/
+```
 
 #### VIDEO
-```/Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_videoAnalogPM.sh && /Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_videoAnalogSC.sh```
+*
+```
+/Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_videoAnalogPM.sh && /Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_videoAnalogSC.sh
+```
 
 #### AUDIO
-```cd /Volumes/DRIVE-ID	```	
-```Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_audioAnalog.sh```
+*
+```
+cd /Volumes/DRIVE-ID
+```
+*
+```
+Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_audioAnalog.sh
+```
 
-### 6. Valdate Bags Over Night 
-```cd path/to/dir/of/bags && path/to/validate_bags.sh```
+### 6. Valdate Bags Over Night
+*
+```
+cd path/to/dir/of/bags && path/to/validate_bags.sh
+```
 
 ### IF AND ONLY IF ALL IS GOOD....Then:
 
 ### 7. Move JSON to ICC (must be connected to ICC):
-* ```find /Volumes/DRIVE-ID/ -name '*.json' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';'```
+*
+```
+find /Volumes/DRIVE-ID/ -name '*.json' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';'
+```
 
-### 8. Move IMAGES to ICC 
+### 8. Move IMAGES to ICC
 * must be connected to ICC
 * Note: below is 2 scripts linked with '&&' - be sure to update drive ID for both paths:
 
-* ```find /Volumes/DRIVE-ID/ -name '*.JPG' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';' && find /Volumes/DRIVE-ID/ -name '*.jpg' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/Asset_Images ';' ```
+*
+```
+find /Volumes/DRIVE-ID/ -name '*.JPG' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';' && find /Volumes/DRIVE-ID/ -name '*.jpg' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/Asset_Images ';'
+```
 
 
 ### 9. Pull MediaInfo & move the resulting mediainfo.csv log into Log folder on ICC
 
-* ```python3 /path/to/ami-preservation/pami_scripts/pull_mediainfo.py -d /Volumes/NYPl_18555 -o /path/to/destination/folder/DRIVE-ID_mediainfo.csv```
+*
+```
+python3 /path/to/ami-preservation/pami_scripts/pull_mediainfo.py -d /Volumes/NYPl_18555 -o /path/to/destination/folder/DRIVE-ID_mediainfo.csv
+```
 
 ### 10. Lastly ...
 * Copy all the "...HDmanifest.xls" files on each vendor drive into log folder on ICC
 * Create QC log Google Sheet & lists for manual QC
 * Link qc log to Trello Card
 * Perform manual QC (1min @ beginning, middle, end of each file)
-
