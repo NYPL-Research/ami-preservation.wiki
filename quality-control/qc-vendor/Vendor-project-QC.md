@@ -55,19 +55,7 @@ Use [this](https://github.com/NYPL/ami-preservation/wiki/Resources#logging-qc-fa
 #### Media Ingest Preparation
 Follow these [steps](https://github.com/NYPL/ami-preservation/wiki/Resources#media-ingest-preparation) to prepare media for ingest.
 
-## In-House Deliverables
-
-### Audio
-
-[copy existing steps from Audio documentation]
-
-### Video
-
-[ditto]
-
-## Tools & Commands
-
-### Tools
+## Tools
 
 See [PAMI Tools List ](https://docs.google.com/a/nypl.org/document/d/12RUhtvKYv66v8yKCKtEvqAIIXSGPqs6HqaXaQNB6aoU/edit?usp=sharing)for descriptions, usage, and installation instructions
 
@@ -124,8 +112,12 @@ find /Volumes/DRIVE-ID/ -name '*.JPG' -exec cp {} /Volumes/video_repository/Work
 python3 /path/to/ami-preservation/pami_scripts/pull_mediainfo.py -d /Volumes/NYPl_18555 -o /path/to/destination/folder/DRIVE-ID_mediainfo.csv
 ```
 
-### 10. Lastly ...
-* Copy all the "...HDmanifest.xls" files on each vendor drive into log folder on ICC
-* Create QC log Google Sheet & lists for manual QC
-* Link qc log to Trello Card
+### 10. Perform Manual QC ...
 * Perform manual QC (1min @ beginning, middle, end of each file)
+
+### 11. Wrap Up...
+* Move the Trello Card to the proper list (passed / failed etc.)
+* IF APPROVED:
+  * email vendor to confirm QC approval of designated shipment & invoice number; CC Rebecca to approve invoice 
+  * Database: update database for approved shipments
+* IF NOT APPROVED: Email vendor with QC feedback / issues (or send feedback to Manager to relay to vendor)
