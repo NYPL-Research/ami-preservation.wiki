@@ -83,12 +83,17 @@ cd /Volumes/DRIVE-ID/
 
 #### For AUDIO...
 ```
-cd /Volumes/DRIVE-ID && Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_audioAnalog.sh
+Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_audioAnalog.sh
 ```
 
 ### 6. Validate Bags Overnight
 ```
-cd path/to/dir/of/bags && path/to/validate_bags.sh
+cd path/to/dir/of/bags
+```
+..then...
+
+```
+path/to/validate_bags.sh
 ```
 
 ### Check BagIt validation logs for errors. Resolve / log any errors and continue.
