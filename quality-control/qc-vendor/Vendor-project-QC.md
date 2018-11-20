@@ -83,7 +83,7 @@ cd /Volumes/DRIVE-ID/
 
 #### For AUDIO...
 ```
-Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_audioAnalog.sh
+/Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_audioAnalog.sh
 ```
 
 ### 6. Validate Bags Overnight
