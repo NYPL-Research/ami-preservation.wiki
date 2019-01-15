@@ -549,6 +549,10 @@ The Grep tool can be used for many things, including:
 
 ## Google Sheet formulas:
 
+### Return content/value after 'nth' character in a cell
+`=RIGHT(A1,LEN(A1)-5)`
+(where A1 is the source cell. Adjust number of characters from "-5" to match the number of characters you want to omit from new cell)
+
 ### Flag items that aren’t in a specified range
 Insert the following formula next to a cell you’d like to confirm is in a given column. If the cell is not in the given column, it will return the value of that cell (which would enable you to create a filtered list of all items that show up as missing from the column).
 `=IF(COUNTIF($C:$C, $B4)=0, B4, "")`
