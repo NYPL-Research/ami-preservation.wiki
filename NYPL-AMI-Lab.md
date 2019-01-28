@@ -3,6 +3,8 @@
 
 ## DVD Workflow
 
+### Step 1: Make an ISO
+
 # Post Digitization
 
 ## Metadata
