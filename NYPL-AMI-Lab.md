@@ -5,6 +5,22 @@
 
 ### Step 1: Make an ISO
 
+Insert your DVD and unmount:
+  * Open terminal, run `diskutil list`
+  * Locate the disk identifier of your DVD (typically something like `disk1`)
+  * Run `diskutil umount [DISK ID]`
+
+Use ddrescue to create an ISO (`brew install ddrescue`) if needed:
+  *  `ddrescue -b 2048 -r4 -v [DISK ID] [output ISO path] [output log
+path]`
+
+### Step 2: Make a single MP4 representing all of the content on your ISO (a complicated, multi-step process, but safe and trustworthy for multi-title DVDs)
+  * Open MakeMKV, and open your ISO
+  * Select your output directory, and click `Make MKV`
+  * Move all resulting MKVs into a single directory
+  * Run dvd_concat.py on your directory `./dvd_concat.py -s [YOUR DIRECTORY] -d [output path for DVD]`
+  * Rename MP4 according to NYPL convention (Make MKV names files strangely, and it's easier to wait until the end to rename).
+
 # Post Digitization
 
 ## Metadata
