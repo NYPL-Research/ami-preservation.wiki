@@ -11,7 +11,7 @@ Insert your DVD and unmount:
   * Run `diskutil umount [DISK ID]`
 
 Use ddrescue to create an ISO (`brew install ddrescue`) if needed:
-  *  `ddrescue -b 2048 -r4 -v [DISK ID] [output ISO path] [output log
+  *  `ddrescue -b 2048 -r4 -v /dev/[DISK ID] [output ISO path] [output log
 path]`
 
 ### Step 2: Make a single MP4 that represents all of the content on your ISO (a multi-step process, but safe and trustworthy for multi-title DVDs)
