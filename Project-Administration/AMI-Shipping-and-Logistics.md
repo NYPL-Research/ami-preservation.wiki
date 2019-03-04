@@ -34,14 +34,14 @@ Using Find/Replace (with the "search using regular expressions" option turned ON
   * the 'box-check-out' and 'box-check-in' tabs are pre-filled with formulas that should pull the box barcodes from the autopopulated list. The check-out/in sheets may need to have rows added to them in order to accommodate the actual number of boxes that exist in the project. To do this, 'add rows' and drag drag formulas in columns A & B down to the last row, so that all formulas are working properly for all rows. Test by entering in valid and invalid barcodes into the column.
   * Boxes are pulled by SFP team & PAMI staff by staging boxes on carts to prepare for movement.
   * Once a cart is full and ready to move, PAMI Media Preservation Coordinator or Assistant scans box barcodes into the prepared Box Check-Out sheet - before they are moved to LSC room 306. The check-out sheet confirms that the scanned barcode matches the list of barcodes that is expected from the finalized Metadata Inventory in the Vendor Project Worksheet. If any discrepancies occur, box barcodes must be checked against the metadataInventory spreadsheet tab.
+* Boxes on carts are brought to LSC room 306 and palletized; wrapp 2 with plastic if possible to give shippers a head start; 
+* IF SHIPPING TO MULTIPLE VENDORS: Print paper signs with the destination city tape to top of each pallet to distinguish multiple shipments to different vendors.
+
 
 ### Troubleshooting the Box Check-Out/In sheets
 * Column B ("Inventory Box Barcodes Confirmation") value defaults to the value "CHECK BARCODE". Therefor, if you scan a box and the barcode is not on the expected barcode list, Column B will remain colored red with the CHECK BARCODE value, instructing you to double-check the barcode. 
 * If Column B turns orange, it means that you have already scanned that box barcode, or there is a duplicated barcode, and you must double check this box. 
 * If Column B simply returns the same barcode number you just scanned, then all is well. Proceed with barcode-scanning.
-
-
-* Boxes get palletized (usually prepare only 2 pallets, unless shipper requests more prepared) and wrapped with plastic; paper signs printed and placed on each pallet to distinguish multiple shipments to different vendors.
 
 ## Pre-Shipping Administrative Duties
 
