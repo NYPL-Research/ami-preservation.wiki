@@ -7,8 +7,7 @@
 * MPC / MPA creates a copy of the Vendor Project Worksheet Template: [20##_###_keyword_###_metadataInventory_DATE - TEMPLATE](https://docs.google.com/spreadsheets/d/1IaWGYeKfHa6YcWiHXGkfQ1wMFL8oqu6SmpeKbPMjZV4/edit?usp=sharing), and renames the copy to match the Statement Of Work ID for the current project. This worksheet comprises the master from which to seek quotes, make adjustments, and finally check-out/in boxes of media for the project. 
 * MPC / MPA opens the newly created & renamed project worksheet and imports the contents of the CMS batch export into the 'metadataInventory' tab of the project worksheet, ensuring that the data is entered into the correct columns (matches the CMS export).
 
-_##  CMS export spreadsheet editing_
-
+## CMS export spreadsheet editing
 Batch spreadsheets exported from CMS often contain characters and values which are incorrect, inconsistent data, or formatted in such a way that the value will cause an error in our vendors' import systems and/or the resulting JSON metadata files generated during the digitization workflow. Even after copying/importing the data into a Google Sheet, these values and characters must be manually removed / updated before the spreadsheet (the "...metadataInventory.xlsx" sheet) is sent to vendors for either preliminary quotes or database import. 
 - 
 ### Search for the described content and make edits as instructed:
