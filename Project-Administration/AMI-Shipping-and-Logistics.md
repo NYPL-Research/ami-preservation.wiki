@@ -8,6 +8,7 @@
 * MPC / MPA opens the newly created & renamed project worksheet and imports the contents of the CMS batch export into the 'metadataInventory' tab of the project worksheet, ensuring that the data is entered into the correct columns (matches the CMS export).
 
 _##  CMS export spreadsheet editing_
+
 Batch spreadsheets exported from CMS often contain characters and values which are incorrect, inconsistent data, or formatted in such a way that the value will cause an error in our vendors' import systems and/or the resulting JSON metadata files generated during the digitization workflow. Even after copying/importing the data into a Google Sheet, these values and characters must be manually removed / updated before the spreadsheet (the "...metadataInventory.xlsx" sheet) is sent to vendors for either preliminary quotes or database import. 
 - 
 ### Search for the described content and make edits as instructed:
@@ -19,8 +20,13 @@ Batch spreadsheets exported from CMS often contain characters and values which a
 * **Make sure ```U-matic``` is spelled with LOWERCASE “m”**
 * **Find & Replacements**:
 Using Find/Replace (with the "search using regular expressions" option turned ON), review the specific ranges mentioned below:
-  * (Do first) **Select whole sheet** column: Find & replace ```“``` in Box ID with two single-quotes placed side by side, without spaces (Example: ```Audio Reel 10"``` becomes ```Audio Reel 10''```
-  * (Do second) **Select whole sheet**: Find & replace all ```\``` with ```-```
+*  Find & delete the following characters in the vendor's DNC reports & HDmanifests
+  * vertical tab: ```\v```
+  * tab: ```\t```
+  * carriage return: ```\r```
+  * new line [similar to carriage return but they both appeared separately]: \n
+  * Select whole sheet: Find & replace ```“``` in Box ID with two single-quotes placed side by side, without spaces (Example: ```Audio Reel 10"``` becomes ```Audio Reel 10''```
+  * Select whole sheet: Find & replace all ```\``` with ```-```
 
 ## Arrangements and coordination with shipping companies
 
