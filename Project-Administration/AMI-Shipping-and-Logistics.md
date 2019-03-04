@@ -8,8 +8,7 @@
 * MPC / MPA opens the newly created & renamed project worksheet and imports the contents of the CMS batch export into the 'metadataInventory' tab of the project worksheet, ensuring that the data is entered into the correct columns (matches the CMS export).
 
 ## CMS export spreadsheet editing
-Batch spreadsheets exported from CMS often contain characters and values which are incorrect, inconsistent data, or formatted in such a way that the value will cause an error in our vendors' import systems and/or the resulting JSON metadata files generated during the digitization workflow. Even after copying/importing the data into a Google Sheet, these values and characters must be manually removed / updated before the spreadsheet (the "...metadataInventory.xlsx" sheet) is sent to vendors for either preliminary quotes or database import. 
-- 
+Batch spreadsheets exported from CMS often contain characters and values which are incorrect, inconsistent data, or formatted in such a way that the value will cause an error in our vendors' import systems and/or the resulting JSON metadata files generated during the digitization workflow. Even after copying/importing the data into a Google Sheet, these values and characters must be manually removed / updated before the spreadsheet (the "...metadataInventory.xlsx" sheet) is sent to vendors for either preliminary quotes or database import.
 ### Search for the described content and make edits as instructed:
 * **Face**: mainly applies to audio; delete contents for other media types (optical video that has faces will just need to be fixed by vendors; this will be rare)
 * **Diameter**: delete any ```0``` values (```0``` is not a valid diameter)
