@@ -3,25 +3,32 @@
 
 * SFP sends CMS export to PAMI
 
-### CMS export processing:
-* **Face**: only for audio; delete contents for other formats / media types (optical video that has faces will just need to be fixed by vendors; this will probably be rare)
-* **Diameter**: delete any ```0``` values (```0``` is not a diameter)
+### Creation of Vendor Project Worksheet:
+* MPC / MPA creates a copy of the Vendor Project Worksheet Template: [20##_###_keyword_###_metadataInventory_DATE - TEMPLATE](https://docs.google.com/spreadsheets/d/1IaWGYeKfHa6YcWiHXGkfQ1wMFL8oqu6SmpeKbPMjZV4/edit?usp=sharing), and renames the copy to match the Statement Of Work ID for the current project. This worksheet comprises the master from which to seek quotes, make adjustments, and finally check-out/in boxes of media for the project. 
+* MPC / MPA opens the newly created & renamed project worksheet and imports the contents of the CMS batch export into the 'metadataInventory' tab of the project worksheet, ensuring that the data is entered into the correct columns (matches the CMS export).
+
+_##  CMS export spreadsheet editing_
+Batch spreadsheets exported from CMS often contain characters and values which are incorrect, inconsistent data, or formatted in such a way that the value will cause an error in our vendors' import systems and/or the resulting JSON metadata files generated during the digitization workflow. Even after copying/importing the data into a Google Sheet, these values and characters must be manually removed / updated before the spreadsheet (the "...metadataInventory.xlsx" sheet) is sent to vendors for either preliminary quotes or database import. 
+- 
+### Search for the described content and make edits as instructed:
+* **Face**: mainly applies to audio; delete contents for other media types (optical video that has faces will just need to be fixed by vendors; this will be rare)
+* **Diameter**: delete any ```0``` values (```0``` is not a valid diameter)
 * **Stock length (minutes)**: delete all column contents (values are inconsistent - some say “10min” “10” “10 minutes” “10:00:00” etc. and would mess up the vendor’s import)
-* **Stock Manufacturer**: Create a ```Stock Product ID``` column and split out contents of Manufacturer & product code
 * **Metadata version**: add current version (per May 2017 = 2.0.0)
-* **Media Type**: Change all contents to match required JSON schema values for 'source.object.type':(i.e. ```video cassette``` becomes ```video cassette analog``` or ```video cassette digital``` depending on what format the video is).
+* **Media Type**: Use the Filter function to identify and narrow down format types, and update values to match required JSON schema values for 'source.object.type':(Example: ```video cassette``` becomes ```video cassette analog``` or ```video cassette digital``` depending on what format the video is). Use Filter to double-check once your are done that all values in that column adhere to the schema.
 * **Make sure ```U-matic``` is spelled with LOWERCASE “m”**
 * **Find & Replacements**:
-  * (Do first) **Archival Box ID** column: Find & replace ```“``` in Box ID with ```inch```
+Using Find/Replace (with the "search using regular expressions" option turned ON), review the specific ranges mentioned below:
+  * (Do first) **Select whole sheet** column: Find & replace ```“``` in Box ID with two single-quotes placed side by side, without spaces (Example: ```Audio Reel 10"``` becomes ```Audio Reel 10''```
   * (Do second) **Select whole sheet**: Find & replace all ```\``` with ```-```
-  * (Do last) **Select whole sheet**: Find & replace double-quotes:```“``` with two single-quotes: ```''```
 
 ## Arrangements and coordination with shipping companies
 
 ### Media Inventory & Physical Preparation
-* Boxes get pulled by Rick’s team; Rick’s team does inventory.
-* Boxes get moved into LSC Rm. 306 / Cage
-* Boxes get checked against CMS export to make sure everything is there; items may need to be checked as well if any discrepancies occur (print CMS export box list and check off manually)
+* Box Check-Out:
+  * Box check-out sheet 
+  * Boxes are pulled by SFP team & PAMI staff by staging boxes on carts to prepare for movement.
+  * Once a cart is full and ready to move, PAMI Media Preservation Coordinator or Assistant scans box barcodes into the prepared Box Check-Out sheet - before they are moved to LSC room 306. The check-out sheet confirms that the scanned barcode matches the list of barcodes that is expected from the finalized Metadata Inventory in the Vendor Project Worksheet. If any discrepancies occur, box barcodes must be checked against the metadataInventory spreadsheet tab.
   * create 'box list' sheet in 'vendorInventory' worksheet for your shipment (the one that was just cleaned): **Make pivot table of Box IDs & Box barcodes**
   * create 'box-check' sheet and copy formulas from template document to create scannable "disappearing" list
 (Manual check off)
