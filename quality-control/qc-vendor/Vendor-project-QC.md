@@ -119,7 +119,7 @@ find /Volumes/DRIVE-ID/ -name '*.JPG' -exec cp {} /Volumes/video_repository/Work
 ### 10. Pull MediaInfo & move the resulting mediainfo.csv log into Log folder for your Work Order on ICC
 
 ```
-python3 /path/to/ami-preservation/pami_scripts/pull_mediainfo.py -d /Volumes/NYPl_18555 -o /path/to/destination/folder/DRIVE-ID_mediainfo.csv
+python3 /path/to/ami-preservation/pami_scripts/pull_mediainfo.py -d /Volumes/DRIVE-ID -o /path/to/destination/folder/DRIVE-ID_mediainfo.csv
 ```
 
 ### 11. Wrap Up...
