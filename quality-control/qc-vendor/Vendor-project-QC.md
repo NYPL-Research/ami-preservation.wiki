@@ -63,7 +63,7 @@ See [PAMI Tools List ](https://docs.google.com/a/nypl.org/document/d/12RUhtvKYv6
 
 ### 0. Mount drive read-only & connect to ICC
 ### 1. Create Database records (Work Order, HD)
-### 2. Create Log folders on ICC (label dir's with Work Order ID)
+### 2. Create folders on ICC (label dir's with Work Order ID): Project, Work Orders & Mediainfo (separate folders)
 ### 3. Create Trello Cards (label with Work Order ID)
 
 ### 4. Validate JSON:
@@ -116,10 +116,10 @@ find /Volumes/DRIVE-ID/ -name '*.json' -exec cp {} /Volumes/video_repository/Wor
 find /Volumes/DRIVE-ID/ -name '*.JPG' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';' && find /Volumes/DRIVE-ID/ -name '*.jpg' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/Asset_Images ';'
 ```
 
-### 10. Pull MediaInfo & move the resulting mediainfo.csv log into Log folder for your Work Order on ICC
+### 10. Pull MediaInfo & move/output the resulting mediainfo.csv log to the MediaInfo folder for your project on ICC
 
 ```
-python3 /path/to/ami-preservation/pami_scripts/pull_mediainfo.py -d /Volumes/DRIVE-ID -o /path/to/destination/folder/DRIVE-ID_mediainfo.csv
+python3 /path/to/ami-preservation/pami_scripts/pull_mediainfo.py -d /Volumes/DRIVE-ID -o /path/to/destination/folder/WorkOrderID.csv
 ```
 
 ### 11. Wrap Up...
