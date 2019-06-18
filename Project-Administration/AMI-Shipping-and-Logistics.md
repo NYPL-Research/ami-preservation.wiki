@@ -19,6 +19,7 @@ Batch spreadsheets exported from CMS often contain characters and values which a
 * **Find & Replacements**:
 Using Find/Replace (with the "search using regular expressions" option turned ON), review the specific ranges mentioned below:
 *  Find & delete the following characters in the vendor's DNC reports & HDmanifests
+  * new line: ```\n```
   * vertical tab: ```\v```
   * tab: ```\t```
   * carriage return: ```\r```
