@@ -26,6 +26,7 @@ Using Find/Replace (with the "search using regular expressions" option turned ON
   * new line [similar to carriage return but they both appeared separately]: \n
   * Select whole sheet: Find & replace ```“``` in Box ID with two single-quotes placed side by side, without spaces (Example: ```Audio Reel 10"``` becomes ```Audio Reel 10''```
   * Select whole sheet: Find & replace all ```\``` with ```-```
+  * Semicolon: ```;``` becomes ``` - ``` (space dash space)
 
 ## Arrangements and coordination with shipping companies
 
