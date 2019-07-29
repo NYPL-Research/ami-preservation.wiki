@@ -1,6 +1,94 @@
 # Overview of QC for vendor assets
 
-## Introduction
+## Shipment Intake Cheat-Sheet / Step-by-step
+
+### 1. Enter all drives and associated invoice IDs ("shipments" / "work orders") received into the [Vendor Project Tracking sheet](https://docs.google.com/spreadsheets/d/1ZeF6vGE1TqLnKaNjZFSIvjyKhYBt38nBcZDHyD_saPo/edit#gid=1973090513). Complete all fields (some are formulas - highlighted gray if so).
+
+### 2. Copy the "work order ID" that is automatically generated in the Vendor Project Tracking sheet (column A).
+
+### 3. Create a Trello Card on the QC board using the and paste the work order ID into the Title of the card.
+
+### 4. Create a QC log in the Team Drive QC Folder for each hard drive:
+* make a copy of the [QC Log Template](https://docs.google.com/spreadsheets/d/17VKQiZGwC2JpTYHjHBcdwMBNU29S1_Op6WhP-oUjaxg/edit?usp=sharing) & rename the copy using the same work order ID as the Trello Card Title, (follow the QC log template naming convention).
+
+### 5. Create a new ICC/Logs directory using the same work order ID.
+
+### 6. Attach the QC log to the associated Trello card (using the Attachments button in the card, drop in the URL of the QC log).
+
+### 7. **Mount drive read-only.**
+
+### 8. Validate JSON: _(refer to [ami-metadata](https://github.com/NYPL/ami-metadata) for schema details)_
+_**note: if you encounter failures during JSON validation, add failed Bag/s to QC list and mark as failed and note the reason in detail.**_
+```
+ajv validate -s /path/to/ami-metadata/versions/2.0/schema/digitized.json -r "/path/to/ami-metadata/versions/2.0/schema/*.json" -d "/Volumes/DRIVE-ID/*/*/data/*/*.json"
+```
+
+### 9. Run MediaConch: _(must first connect to ICC)_
+```
+cd /Volumes/DRIVE-ID/
+```
+*then...*
+#### For VIDEO...
+```
+/Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_videoAnalogPM.sh && /Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_videoAnalogSC.sh
+```
+
+#### For AUDIO...
+```
+/Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_audioAnalog.sh
+```
+
+### 10. Validate Bags Overnight: (_Ensure that your computer does not sleep. Darken your display manually before leaving._)
+```
+cd path/to/dir/of/bags
+```
+..then...
+
+```
+path/to/validate_bags.sh
+```
+
+### 11. Check BagIt validation logs for errors. Resolve / log any errors (in QC log) and continue.
+
+### 12. Perform Manual QC ...
+* Perform manual QC using Google Sheet list of Bags to check (in Trello card) (1min @ beginning, middle, end of each file)
+* Note any errors / observations in the Google Sheet log. Use the categories/menus provided as much as possible.
+
+## After manual QC, **if all bags are valid**...Then:
+
+### 13. Move JSON to ICC (must be connected to ICC):
+```
+find /Volumes/DRIVE-ID/ -name '*.json' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';'
+```
+
+### 14. Move IMAGES to ICC (must be connected to ICC)
+
+```
+find /Volumes/DRIVE-ID/ -name '*.JPG' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';' 
+```
+&
+```find /Volumes/DRIVE-ID/ -name '*.jpg' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/Asset_Images ';'
+```
+
+### 15. Pull MediaInfo & move/output the resulting mediainfo.csv log to the MediaInfo folder for your project on ICC
+
+```
+python3 /path/to/ami-preservation/pami_scripts/pull_mediainfo.py -d /Volumes/DRIVE-ID -o /path/to/destination/folder/WorkOrderID.csv
+```
+
+### 16. Wrap Up...
+* Move the Trello Card to the proper list (passed / failed etc.)
+* IF APPROVED:
+  * email vendor to confirm QC approval of designated shipment & invoice number; CC Rebecca to approve invoice 
+  * Database: update database for approved shipments
+
+* IF NOT APPROVED
+  * Mention MPC in Trello card for follow-up OR email vendor with QC feedback / issues (or send feedback to Manager to relay to vendor)
+&
+  * Move Trello card to "Flags & Failures To Review" list in Trello. 
+
+
+## QC Overview
 
 Quality control (QC) is conducted in accordance with best practices to ensure that deliverables generated for preservation and access meet our technical specifications, metadata requirements, and adhere to best practices for handling and digitization of NYPL’s audiovisual collections.
 
@@ -58,76 +146,3 @@ Follow these [steps](https://github.com/NYPL/ami-preservation/wiki/Resources#med
 ## Tools
 
 See [PAMI Tools List ](https://docs.google.com/a/nypl.org/document/d/12RUhtvKYv66v8yKCKtEvqAIIXSGPqs6HqaXaQNB6aoU/edit?usp=sharing)for descriptions, usage, and installation instructions
-
-# QC Cheat-Sheet / Step-by-step
-
-### 0. Mount drive read-only & connect to ICC
-### 1. Create Database records (Work Order, HD)
-### 2. Create folders on ICC (label dir's with Work Order ID): Project, Work Orders & Mediainfo (separate folders)
-### 3. Create Trello Cards (label with Work Order ID)
-
-### 4. Validate JSON:
-```
-ajv validate -s /path/to/ami-metadata/versions/2.0/schema/digitized.json -r "/path/to/ami-metadata/versions/2.0/schema/*.json" -d "/Volumes/DRIVE-ID/*/*/data/*/*.json"
-```
-
-### 5. MediaConch
-```
-cd /Volumes/DRIVE-ID/
-```
-*then...*
-#### For VIDEO...
-```
-/Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_videoAnalogPM.sh && /Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_videoAnalogSC.sh
-```
-
-#### For AUDIO...
-```
-/Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_audioAnalog.sh
-```
-
-### 6. Validate Bags Overnight
-```
-cd path/to/dir/of/bags
-```
-..then...
-
-```
-path/to/validate_bags.sh
-```
-
-### Check BagIt validation logs for errors. Resolve / log any errors and continue.
-
-### 7. Perform Manual QC ...
-* Perform manual QC using Google Sheet list of Bags to check (in Trello card) (1min @ beginning, middle, end of each file)
-* Note any errors / observations in the Google Sheet log. Use the categories/menus provided as much as possible.
-
-### After manual QC, **if all bags are valid**...Then:
-
-### 8. Move JSON to ICC (must be connected to ICC):
-```
-find /Volumes/DRIVE-ID/ -name '*.json' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';'
-```
-
-### 9. Move IMAGES to ICC (must be connected to ICC)
-* Note: below is 2 scripts linked with '&&' - be sure to update drive ID for both paths:
-
-```
-find /Volumes/DRIVE-ID/ -name '*.JPG' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';' && find /Volumes/DRIVE-ID/ -name '*.jpg' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/Asset_Images ';'
-```
-
-### 10. Pull MediaInfo & move/output the resulting mediainfo.csv log to the MediaInfo folder for your project on ICC
-
-```
-python3 /path/to/ami-preservation/pami_scripts/pull_mediainfo.py -d /Volumes/DRIVE-ID -o /path/to/destination/folder/WorkOrderID.csv
-```
-
-### 11. Wrap Up...
-* Move the Trello Card to the proper list (passed / failed etc.)
-* IF APPROVED:
-  * email vendor to confirm QC approval of designated shipment & invoice number; CC Rebecca to approve invoice 
-  * Database: update database for approved shipments
-
-* IF NOT APPROVED
-  * Email vendor with QC feedback / issues (or send feedback to Manager to relay to vendor)
-  * Move Trello card to "Flags & Failures To Review" list in Trello. 
