@@ -4,7 +4,7 @@
 
 ### 2. Copy the "work order ID" that is automatically generated in the Vendor Project Tracking sheet (column A).
 
-### 3. Create a Trello Card on the [Vendor QC Trello Board](https://trello.com/b/CBLrQvG1/nypl-ami-quality-control-and-ingest) using the and paste the work order ID into the Title of the card.
+### 3. Create a Trello Card on the [Vendor QC Trello Board](https://trello.com/b/CBLrQvG1/nypl-ami-quality-control-and-ingest) and paste the work order ID into the Title of the card.
 
 ### 4. Create a QC log in the Team Drive QC Folder for each hard drive:
 * make a copy of the [QC Log Template](https://docs.google.com/spreadsheets/d/17VKQiZGwC2JpTYHjHBcdwMBNU29S1_Op6WhP-oUjaxg/edit?usp=sharing) & rename the copy using the same work order ID as the Trello Card Title, (follow the QC log template naming convention).
