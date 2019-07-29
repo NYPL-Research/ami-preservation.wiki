@@ -15,7 +15,7 @@
 
 ### 7. **Mount drive read-only.**
 
-### 8. Validate JSON: _(refer to [ami-metadata](https://github.com/NYPL/ami-metadata) for schema details)_
+### 8. Validate JSON: (refer to [ami-metadata](https://github.com/NYPL/ami-metadata) for schema details)
 _**note: if you encounter failures during JSON validation, add failed Bag/s to QC list and mark as failed and note the reason in detail.**_
 ```
 ajv validate -s /path/to/ami-metadata/versions/2.0/schema/digitized.json -r "/path/to/ami-metadata/versions/2.0/schema/*.json" -d "/Volumes/DRIVE-ID/*/*/data/*/*.json"
@@ -36,7 +36,7 @@ cd /Volumes/DRIVE-ID/
 /Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_audioAnalog.sh
 ```
 
-### 10. Validate Bags Overnight: (_Ensure that your computer does not sleep. Darken your display manually before leaving._)
+### 10. Validate Bags Overnight: (Ensure that your computer does not sleep. Darken your display manually before leaving.)
 ```
 cd path/to/dir/of/bags
 ```
