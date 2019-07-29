@@ -1,4 +1,4 @@
-## Shipment Intake Cheat-Sheet / Step-by-step
+## Shipment Intake & QC Cheat-Sheet
 
 ### 1. Enter all drives and associated invoice IDs ("shipments" / "work orders") received into the [Vendor Project Tracking sheet](https://docs.google.com/spreadsheets/d/1ZeF6vGE1TqLnKaNjZFSIvjyKhYBt38nBcZDHyD_saPo/edit#gid=1973090513). Complete all fields (some are formulas - highlighted gray if so).
 
@@ -87,11 +87,9 @@ python3 /path/to/ami-preservation/pami_scripts/pull_mediainfo.py -d /Volumes/DRI
   * Move Trello card to "Flags & Failures To Review" list in Trello. 
 
 
-## QC Overview
+# Quality Control Overview
 
 Quality control (QC) is conducted in accordance with best practices to ensure that deliverables generated for preservation and access meet our technical specifications, metadata requirements, and adhere to best practices for handling and digitization of NYPL’s audiovisual collections.
-
-
 
 Our QC workflow is currently comprised of the following processes:
 
