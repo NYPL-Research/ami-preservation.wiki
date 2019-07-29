@@ -67,7 +67,8 @@ find /Volumes/DRIVE-ID/ -name '*.json' -exec cp {} /Volumes/video_repository/Wor
 find /Volumes/DRIVE-ID/ -name '*.JPG' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';' 
 ```
 &
-```find /Volumes/DRIVE-ID/ -name '*.jpg' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/Asset_Images ';'
+```
+find /Volumes/DRIVE-ID/ -name '*.jpg' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/Asset_Images ';'
 ```
 
 ### 15. Pull MediaInfo & move/output the resulting mediainfo.csv log to the MediaInfo folder for your project on ICC
