@@ -17,7 +17,7 @@ Batch spreadsheets exported from CMS often contain characters and values which a
 * **Media Type**: Use the Filter function to identify and narrow down format types, and update values to match required JSON schema values for 'source.object.type':(Example: ```video cassette``` becomes ```video cassette analog``` or ```video cassette digital``` depending on what format the video is). Use Filter to double-check once your are done that all values in that column adhere to the schema.
 * **Make sure ```U-matic``` is spelled with LOWERCASE “m”**
 * **Find & Replacements**:
-Using Find/Replace (with the "search using regular expressions" option turned ON), review the specific ranges mentioned below:
+Using Find/Replace (with the "search using regular expressions" option turned ON, and "this sheet" selected for the sheet you're working on), review the specific ranges mentioned below and find/replace as described:
 *  Find & delete the following characters in the vendor's DNC reports & HDmanifests
   * new line: ```\n```
   * vertical tab: ```\v```
@@ -27,6 +27,7 @@ Using Find/Replace (with the "search using regular expressions" option turned ON
   * Select whole sheet: Find & replace ```“``` in Box ID with two single-quotes placed side by side, without spaces (Example: ```Audio Reel 10"``` becomes ```Audio Reel 10''```
   * Select whole sheet: Find & replace all ```\``` with ```-```
   * Semicolon: ```;``` becomes ``` - ``` (space dash space)
+* Double check to make sure you replaced all values as needed (sometimes the first one you find is skipped...)
 
 ## Arrangements and coordination with shipping companies
 
