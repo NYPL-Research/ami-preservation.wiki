@@ -21,7 +21,7 @@ _**note: if you encounter failures during JSON validation, add failed Bag/s to Q
 ajv validate -s /path/to/ami-metadata/versions/2.0/schema/digitized.json -r "/path/to/ami-metadata/versions/2.0/schema/*.json" -d "/Volumes/DRIVE-ID/*/*/data/*/*.json"
 ```
 
-### 9. Run MediaConch: _(must first connect to ICC)_
+### 9. Run MediaConch:
 the ami-preservation repo contains a directory, [qc_utilities](https://github.com/NYPL/ami-preservation/tree/master/qc_utilities). Within this are various scripts and tools, including the mediaconch scripts listed below which will generate 'pass/fail' logs in your home directory when run against a directory of media files.
 ```
 cd /Volumes/DRIVE-ID/
