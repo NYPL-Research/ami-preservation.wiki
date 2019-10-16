@@ -28,12 +28,12 @@ cd /Volumes/DRIVE-ID/
 *then...*
 #### For VIDEO...
 ```
-/Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_videoAnalogPM.sh && /Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_videoAnalogSC.sh
+/path/to/qc_utilities/mediaconch_videoFFv1.sh && /path/to/qc_utilities/mediaconch_videoAnalogSC.sh
 ```
 
 #### For AUDIO...
 ```
-/Volumes/video_repository/Working_Storage/Tools/Mediaconch/mediaconch_audioAnalog.sh
+/path/to/qc_utilities/mediaconch_audioAnalog.sh
 ```
 
 ### 10. Validate Bags Overnight: (Ensure that your computer does not sleep. Darken your display manually before leaving.)
