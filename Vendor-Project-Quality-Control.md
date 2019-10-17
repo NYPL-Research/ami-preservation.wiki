@@ -1,27 +1,27 @@
 ## Shipment Intake & QC Cheat-Sheet
 
-### 1. Enter all drives and associated invoice IDs ("shipments" / "work orders") received into the [Vendor Project Tracking sheet](https://docs.google.com/spreadsheets/d/1ZeF6vGE1TqLnKaNjZFSIvjyKhYBt38nBcZDHyD_saPo/edit#gid=1973090513). Complete all fields (some are formulas - highlighted gray if so).
+### Enter all drives and associated invoice IDs ("shipments" / "work orders") received into the [Vendor Project Tracking sheet](https://docs.google.com/spreadsheets/d/1ZeF6vGE1TqLnKaNjZFSIvjyKhYBt38nBcZDHyD_saPo/edit#gid=1973090513). Complete all fields (some are formulas - highlighted gray if so).
 
-### 2. Copy the "work order ID" that is automatically generated in the Vendor Project Tracking sheet (column A).
+### Copy the "work order ID" that is automatically generated in the Vendor Project Tracking sheet (column A).
 
-### 3. Create a Trello Card on the [Vendor QC Trello Board](https://trello.com/b/CBLrQvG1/nypl-ami-quality-control-and-ingest) and paste the work order ID into the Title of the card.
+### Create a Trello Card on the [Vendor QC Trello Board](https://trello.com/b/CBLrQvG1/nypl-ami-quality-control-and-ingest) and paste the work order ID into the Title of the card.
 
-### 4. Create a QC log in the Team Drive QC Folder for each hard drive:
+### Create a QC log in the Team Drive QC Folder for each hard drive:
 * make a copy of the [QC Log Template](https://docs.google.com/spreadsheets/d/17VKQiZGwC2JpTYHjHBcdwMBNU29S1_Op6WhP-oUjaxg/edit?usp=sharing) & rename the copy using the same work order ID as the Trello Card Title, (follow the QC log template naming convention).
 
-### 5. Create a new ICC/Logs directory using the same work order ID.
+### Create a new ICC/Logs directory using the same work order ID.
 
-### 6. Attach the QC log to the associated Trello card (using the Attachments button in the card, drop in the URL of the QC log).
+### Attach the QC log to the associated Trello card (using the Attachments button in the card, drop in the URL of the QC log).
 
-### 7. **Mount drive read-only.**
+### **Mount drive read-only.**
 
-### 8. Validate JSON: (refer to [ami-metadata](https://github.com/NYPL/ami-metadata) for schema details)
+### Validate JSON: (refer to [ami-metadata](https://github.com/NYPL/ami-metadata) for schema details)
 _**note: if you encounter failures during JSON validation, add failed Bag/s to QC list and mark as failed and note the reason in detail.**_
 ```
 ajv validate -s /path/to/ami-metadata/versions/2.0/schema/digitized.json -r "/path/to/ami-metadata/versions/2.0/schema/*.json" -d "/Volumes/DRIVE-ID/*/*/data/*/*.json"
 ```
 
-### 9. Run MediaConch:
+### Run MediaConch:
 the ami-preservation repo contains a directory, [qc_utilities](https://github.com/NYPL/ami-preservation/tree/master/qc_utilities). Within this are various scripts and tools, including the mediaconch scripts listed below which will generate 'pass/fail' logs in your home directory when run against a directory of media files.
 ```
 cd /Volumes/DRIVE-ID/
@@ -37,7 +37,7 @@ cd /Volumes/DRIVE-ID/
 /path/to/qc_utilities/mediaconch_audioAnalog.sh
 ```
 
-### 10. Validate Bags Overnight: (Ensure that your computer does not sleep. Darken your display manually before leaving.)
+### Validate Bags Overnight: (Ensure that your computer does not sleep. Darken your display manually before leaving.)
 ```
 cd path/to/dir/of/bags
 ```
@@ -47,20 +47,26 @@ cd path/to/dir/of/bags
 path/to/validate_bags.sh
 ```
 
-### 11. Check BagIt validation logs for errors. Resolve / log any errors (in QC log) and continue.
+### Copy a selection of .flac files to Desktop and decode back to wav. 
+```
+flac --decode --keep-foreign-metadata --preserve-modtime --verify input.flac
+```
+#### Check BEXT in newly decoded .wavs using BWF MetaEdit. **Discard .wavs and .flac copies after use.**
 
-### 12. Perform Manual QC ...
+### Check BagIt validation logs for errors. Resolve / log any errors (in QC log) and continue.
+
+### Perform Manual QC ...
 * Perform manual QC using Google Sheet list of Bags to check (in Trello card) (1min @ beginning, middle, end of each file)
 * Note any errors / observations in the Google Sheet log. Use the categories/menus provided as much as possible.
 
 ## After manual QC, **if all bags are valid**...Then:
 
-### 13. Move JSON to ICC (must be connected to ICC):
+### Move JSON to ICC (must be connected to ICC):
 ```
 find /Volumes/DRIVE-ID/ -name '*.json' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';'
 ```
 
-### 14. Move IMAGES to ICC (must be connected to ICC)
+### Move IMAGES to ICC (must be connected to ICC)
 
 ```
 find /Volumes/DRIVE-ID/ -name '*.JPG' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';' 
@@ -70,13 +76,13 @@ find /Volumes/DRIVE-ID/ -name '*.JPG' -exec cp {} /Volumes/video_repository/Work
 find /Volumes/DRIVE-ID/ -name '*.jpg' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/Asset_Images ';'
 ```
 
-### 15. Pull MediaInfo & move/output the resulting mediainfo.csv log to the MediaInfo folder for your project on ICC
+### Pull MediaInfo & move/output the resulting mediainfo.csv log to the MediaInfo folder for your project on ICC
 
 ```
 python3 /path/to/ami-preservation/pami_scripts/pull_mediainfo.py -d /Volumes/DRIVE-ID -o /path/to/destination/folder/WorkOrderID.csv
 ```
 
-### 16. Wrap Up...
+### Wrap Up...
 * Move the Trello Card to the proper list (passed / failed etc.)
 * IF APPROVED:
   * email vendor to confirm QC approval of designated shipment & invoice number; CC Rebecca to approve invoice 
