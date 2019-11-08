@@ -106,57 +106,6 @@
       * `cd ami-tools`
       * `python3 path/to/survey_drive.py -d path/to/Volume -o path/to/location_for_Reports`
 
-#### **Media-ingest-json-bag-parser**
-   (Copied from Stephen)
-   1. Download cli branch of git repo from
-      `git clone` https://github.com/NYPL/media-ingest-json-bag-parser/tree/cli
-   1. `cd` to repo
-
-      ```
-      cd media-ingest-json-bag-parser
-      ```
-   1. Checkout cli branch from repo
-
-      ```
-      git checkout cli
-      ```
-   1. Install ruby version manager
-
-      ```
-      \curl -sSL https://get.rvm.io | bash -s stable
-      ```
-   1. Install ruby version 2.3.1
-
-      ```
-      rvm install ruby-2.3.1
-      ```
-   1. Install bundler gem
-
-      ```
-      sudo gem install bundler
-      ```
-      (enter password)
-   1. Install Mysql
-
-      1. `Brew install mysql`
-      1. `gem install mysql2 -v '0.4.4'`
-   1. Install gems bundled into package
-
-      ```
-      bundle
-      ```
-   1. Install ajv into package
-
-      ```
-      npm install
-      ```
-   1. Run utility
-
-      ```
-      ruby cli.rb -d /path/to/directory/of/bags
-      ```
-   1. Output will show in Terminal & Logs are automatically saved in: `/path/to/media-ingest-json-bag-parser/logs`
-
 #### **make_bags.sh**
 
    For making a lot of directories into bags overnight.
@@ -286,6 +235,9 @@
 
     - **On Hard Drive:** _Mount Drive Read Only_ before opening any directories, and follow the below instructions
 
+#### Formatting Hard Drives exFAT
+See: https://joshuatj.com/2015/05/13/how-to-format-your-hard-drive-hdd-for-mac-os-x-compatibility-with-the-correct-exfat-allocation-unit-size/
+* allocation unit size: 128kb
 #### Spot Checking Content & JSON
 
   - Open and inspect JSON file using a text-editor (Atom / Notepad / Text Edit etc.) to ensure that:
