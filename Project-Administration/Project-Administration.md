@@ -15,11 +15,9 @@
 ## Project Preparation and Logistics
 * Vendor Project Worksheet is created to govern generation of metadata inventory (preliminary & final), and facilitate media check-out/in processes: [See AMI Shipping and Logistics Workflows](https://github.com/NYPL/ami-preservation/wiki/AMI-Shipping-and-Logistics)
 
-## Project Deliverables
-* From Vendors, shipments of digital assets are received according to [ami-handling](https://github.com/NYPL/ami-handling) procedures.
-* Work orders ("shipments" as per Vendor lingo) and associated invoice approvals are tracked on the [AMI Vendor Projects - Work Order - Shipment - Invoice Tracking](https://docs.google.com/spreadsheets/d/1ZeF6vGE1TqLnKaNjZFSIvjyKhYBt38nBcZDHyD_saPo/edit#gid=1908905860) document.
-
 ## Project tracking
+### Vendor Work orders 
+* Hard drive shipments and associated invoice approvals are tracked on the [AMI Vendor Projects - Work Order - Shipment - Invoice Tracking](https://docs.google.com/spreadsheets/d/1ZeF6vGE1TqLnKaNjZFSIvjyKhYBt38nBcZDHyD_saPo/edit#gid=1908905860) document.
 
 ### Trello 
 * [Trello](https://trello.com/nyplamipreservationlabs) is used to track progress on both in-house and vendor work order QC and Ingest progress.
