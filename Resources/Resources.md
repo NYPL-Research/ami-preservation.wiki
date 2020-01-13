@@ -364,25 +364,25 @@ Use the Definitions below to review and mark-off the items listed in the QC log.
 **To make an MP4:**
 
   ```
-  ffmpeg -i input_file -map 0 -dn -c:v libx264 -movflags faststart -pix_fmt yuv420p -b:v 3500000 -bufsize 1750000 -maxrate 3500000 -vf yadif -c:a aac -strict -2 -b:a 320000 -ar 48000 -aspect 4:3 output_file.mp4
+  ffmpeg -i input_file -map 0:a -map 0:v -c:v libx264 -movflags faststart -pix_fmt yuv420p -b:v 3500000 -bufsize 1750000 -maxrate 3500000 -vf yadif -c:a aac -strict -2 -b:a 320000 -ar 48000 -aspect 4:3 output_file.mp4
   ```
 
 **Batch version:**
 
   ```
-  for file in *.mkv ; do ffmpeg -i "$file" -map 0 -dn -c:v libx264 -movflags faststart -pix_fmt yuv420p -b:v 3500000 -bufsize 1750000 -maxrate 3500000 -vf yadif -c:a aac -strict -2 -b:a 320000 -ar 48000 -aspect 4:3 "${file%.*}_sc.mp4" ; done 
+  for file in *.mkv ; do ffmpeg -i "$file" -map 0:a -map 0:v -c:v libx264 -movflags faststart -pix_fmt yuv420p -b:v 3500000 -bufsize 1750000 -maxrate 3500000 -vf yadif -c:a aac -strict -2 -b:a 320000 -ar 48000 -aspect 4:3 "${file%.*}_sc.mp4" ; done 
   ```
 
 **To make a Prores 422 HQ from an uncompressed or lossless source:**
 
 ```
-ffmpeg -i input_file -map 0:a -map 0:v -c:v prores_ks -profile:v 3 -vf yadif -c:a copy output_file.mov
+ffmpeg -i input_file -map 0:a -map 0:v -c:v prores -profile:v 3 -vf yadif -c:a copy output_file.mov
 ```
 
 **Batch version:**
 
 ```
-for file in *.mkv ; do ffmpeg -i "$file" -map 0:a -map 0:v -c:v prores_ks -profile:v 3 -vf yadif -c:a copy "${file%.*}_prores.mov" ; done
+for file in *.mkv ; do ffmpeg -i "$file" -map 0:a -map 0:v -c:v prores -profile:v 3 -vf yadif -c:a pcm_s24le "${file%.*}_prores.mov" ; done
 ```
 
 **Rsyncing JSON and JPEGS:**
