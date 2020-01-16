@@ -134,8 +134,8 @@ Content inspection can be completed either on ICC or on the drive by following t
 
 **Each QC log should be easily found linked in Google Drive as an** _attachment in the Trello Card for the batch you are inspecting._ **If not, check with MPA.** _Tip: you can search for the drive ID / work order ID in the Trello search box._
 
-      - Use the list of files that appears in the Google Sheet QC log (in the QClog tab) as your list of files to check.
-        -  Drop down menus are available for noting specific identifiable errors, and there is a free-text field for general notes.
+  * Use the list of files that appears in the Google Sheet QC log (in the QClog tab) as your list of files to check.
+  * Drop down menus are available for noting specific identifiable errors, and there is a free-text field for general notes.
 
 #### Spot Checking Content & JSON
 
