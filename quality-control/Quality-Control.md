@@ -69,7 +69,7 @@ find /Volumes/DRIVE-ID/ -name '*.json' -exec cp {} /Volumes/video_repository/Wor
 ### Move IMAGES to ICC, if received (must be connected to ICC)
 
 ```
-find /Volumes/DRIVE-ID/ -name '*.JPG' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/VendorJSON ';' 
+find /Volumes/DRIVE-ID/ -name '*.JPG' -exec cp {} /Volumes/video_repository/Working_Storage/JSON_and_Images/AssetImages ';'
 ```
 &
 ```
