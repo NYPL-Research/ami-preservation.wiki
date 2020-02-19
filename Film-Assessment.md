@@ -19,9 +19,9 @@ Proposed schedule: film assessment and rehousing (note that this does not includ
 |July - December 2019 (Quarter 6, Quarter 7)| Film Assessment and rehousing underway (~3,750 items) | MPC, Havemeyer-King, SFP |
 |January - June 2020 (Quarter 8, Quarter 9) | Magnetic/Optical formats Finalize and ship vendor batches (~8,461 items) Receive digitized assets, perform quality control, stage for repository ingest Schedule return of original media | Hunter, Holte, MPC, Havemeyer-King 
 
-#CMS Film Assessment Layout
+# CMS Film Assessment Layout
 
-##Film metadata comparison worksheet
+## Film metadata comparison worksheet
 
 See linked spreadsheet: https://docs.google.com/spreadsheets/d/1q_J_G1Wn5hz_2ANg4oefAXHzo_d4zzz_3amsDhUK4Xo/edit?usp=sharing 
 
