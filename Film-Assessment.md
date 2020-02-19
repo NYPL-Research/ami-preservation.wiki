@@ -172,6 +172,23 @@ Inventoried Items
       file folders. 
     * Some Examples:
 
+| Scenario | Action | Notes |
+|   -----  | -----  | ----- |
+| A commercially printed adhesive label that describes the full content of a film, placed on the inside of a can and not easily removable | **Photocopy** this inner label, as it may more accurately describe the content than any cataloger (who may not be familiar with or able to research the content / film). Place copy in file. | Copy does **not** require poly-sleeve |
+| A very small handwritten note on thin, fragile paper or paper with adhesive (Post-It) | Small poly-sleeve, inside file folder | |
+| A photographic print or other glossy paper ephemera | Poly-sleeve, inside file folder | |
+| A film lab report describing camera roll numbers and key codes, and date of development| Place ephemera into archival file folder, without a poly-sleeve | | 
+| Short annotation on exterior of can, such as “Sunrise - R1 of 2” | Transcribe these notes in the ‘Notes” field of CMS | Do not photocopy | 
+| Printed label with address of production company and title of film | Transcribe label content into “Title” and “Notes” | | 
+
+* Each CMS object gets it's own folder.
+  * Label the folder in the upper-left hand corner - in pencil - with the item's 3-letter division code ("DAN") 
+    followed by the CMS ID. Example: **DAN 123456**
+
+
+
+
+
 
 
 
