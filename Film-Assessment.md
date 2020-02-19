@@ -86,6 +86,106 @@ https://docs.google.com/spreadsheets/d/1bjHwsxqOodHtC-WPd4rnmFtCaTyvCVn9XoeKuUID
     ‘inspectedBy’ field, hit Return)
 14. Bring boxes to designated ‘completed films’ storage area.
 15. Update container location in AMI Master spreadsheet. [AMI Master spreadsheet](https://docs.google.com/spreadsheets/d/1bjHwsxqOodHtC-WPd4rnmFtCaTyvCVn9XoeKuUIDIOM/edit#gid=150562387)
+
+## Inventory & Inspection Procedures
+
+### Inspection Supplies
+* Box labels / Archival labels
+* Barcode labels
+* CMS labels (blank) & printed
+* Barcode labels (blank, for duplicating)
+
+### Definitions
+
+* **Container label**: the rectangular archival / NYPL label applied to either Record Carton boxes or Film Canisters (when a film can does not fit into an archival box).
+* **CMS label**: label or ID number applied or written on individual items /cans of film, and to film leader heads and tails.
+
+### Film Staging
+
+* Pre-inventoried film will be placed by SFP on **Row 46, shelves 1796-1802** of the 2nd floor vault. 
+* Assessed film, ready for ReCAP (or destination TBD) will be staged in the 306 cage until further notice. 
+
+### Film Assessment Overview
+
+[CMS Inventory Instructions for Film Assessment](https://docs.google.com/document/d/1uheu7nwBh2i_MfzImI3YiQolsqQTx8BsoOsP8gfZCp4/edit?usp=sharing)
+
+Non-inventoried items
+
+* Open CMS, navigate to Media Originals layout
+* Create a new item record using your allotted CMS ID #
+* Rehouse ephemera as necessary
+* Label the film can with new CMS ID # & barcode
+* Complete all bibliographic / standard CMS inventory fields
+* Switch to CMS **film layout** (navigate to the item record you were working on…)
+* Inspect film on rewind bench and complete all Film Assessment fields
+  * Add 10ft of leader to head & tail, label leader “head” or “tail” with CMS ID #.
+    * If leader is already present, is in good condition, and is at least 10ft long each at head and/or tail, 
+      existing leader may be used for labeling with CMS# - no additional leader is necessary. 
+  * Assess condition and make repairs as necessary
+  * Identify film element type & provide notes when standard fields are not sufficient
+  * Wind onto core and leave film wound opposite from original orientation.
+* Apply a yellow “dot” sticker to the bottom left corner of an RC or to the left of the barcode on a film canister spine.
+* Place film can / box of film on “Completed Films” shelves in 306 cage when finished.
+
+Inventoried Items
+
+* Open CMS, navigate to Media Originals layout
+* Find existing item record using CMS ID or item barcode
+* Rehouse item and any accompanying ephemera as necessary. If rehoused, label the new film can with CMS ID & barcode
+  * Duplicate container and CMS ID labels as necessary
+* Switch to CMS **film layout** (navigate to the item record you were working on…)
+* Inspect film on rewind bench and complete all Film Assessment fields
+  * Add 10ft of leader to head & tail
+  * Assess condition and make repairs as necessary
+  * Identify film element type & provide Notes when standard fields are not sufficient
+* Apply a yellow “dot” sticker to the bottom left corner of an RC or to the left of the barcode on a film canister spine.
+* Place film on “Completed Films” shelf in 306 cage when finished.
+
+### Inspection Criteria & Guidelines
+
+* Shrinkage measurement:
+  * Measure at Head, Middle, and Tail, and enter the average of the three measurements into CMS.
+* Splices: 
+  * Condition - Splices: 
+    * 0: no splices
+    * 1: 1 - 5 splices
+    * 2: 6 - 10 splices
+    * 3: More than 10 splices
+  * During inspection, test the integrity any existing splices. Repair any weak, broken, or deteriorating splices. 
+  * If you encounter excessive deteriorating splices, do not continue hand-inspection. See below.
+* Inspection Time per object:
+    * **Spend no more than 30min per film, including administrative work (creating box labels, CMS records, etc).**
+* **If a film is too far gone and would require more than 30min work, rewind without hand-inspecting, enter ‘not fully inspected’ into notes field, provide a footage estimate and any other information obtained, and move on.**
+* Vinegar & mold:
+  * Temporary storage on designated shelf in 306 cage unless item is severely toxic / hazardous.
+  * Move to disaster room if moldy / infested / hazardous.
+* Camera Original material Handling
+  * Do not put camera original on a footage counter - use footage ruler for estimate
+* Sealed unprocessed film
+  * Do not open any cans that are tightly sealed closed with tape (i.e. intentionally sealed shut) - mark film as ‘unprocessed film stock’ and note that film was not fully assessed. Provide footage estimate count based on can size.
+
+* Ephemera:
+  * Paper ephemera (i.e. lab notes, photographs, pamphlets, hand-written notes, and narrative / descriptive documents that are inside or adhered to original housings) must be either removed or photocopied and retained in a separate **file folder**.
+    * Fragile original documentation may be protected with poly-sleeves
+    * Non-original documentation (i.e. photocopies of annotations written on housings or adhesive notes that 
+      cannot safely be removed from housings) does not need to be in poly-sleeves, they can go straight into the 
+      file folders. 
+    * Some Examples:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  
 
 
