@@ -184,6 +184,55 @@ Inventoried Items
 * Each CMS object gets it's own folder.
   * Label the folder in the upper-left hand corner - in pencil - with the item's 3-letter division code ("DAN") 
     followed by the CMS ID. Example: **DAN 123456**
+  * If used, poly-sleeves should be labeled with the original object’s CMS number. The poly-sleeve should be 
+    labeled on the **outside** with archival marker. Do not write on any original ephemera (writing on photocopies 
+    is acceptable). 
+  * When inspection if the item is complete, place the file folder into a designated archival file box, in numeric 
+    order.
+  * Each workstation is provided two gray boxes  - when one is full, bring the box to SFP Manager or leave it on 
+    SFP Manager’s office table with a note ("film assessment ephemera") and continue collecting in your free box.
+   * SFP Manager will enter ephemera into a data system maintained by SFP.
+   * When SFP Manager is done entering the ephemera into the data system, they will leave the empty box in their 
+     office, where it may be retrieved when the next box of ephemera is brought in.
+
+### Labeling Procedures
+* CMS Containers (Record Cartons or Film Canisters)
+  * Film Canisters and Boxes (boxes of any type - record carton / small box etc.) receive **container** labels (in 
+    addition to a barcode & CMS ID label):
+   * To create a container label:
+     * CMS Home > “Search / Edit”
+     * Identify the department collection ID and Search “Collection Name” and “Collection Number”
+     * Upon completing the search, navigate to “Items” in the top menu (this will bring you to the list of 
+       containers)
+     * CURRENT PRACTICE (2018):
+       * Note: In the context of container labeling, there are only two relevant container types: “film canister” 
+         vs. non-film-canister (i.e. RC, Audio box, etc.). In reality, there are several container types, but for 
+         these purposes, let’s pretend there are only 2, mentioned above.
+       * _non-film-canister_ containers are sorted sequentially, and appear in the list *before* all of the “film 
+         canister”s. Scroll to where the _non-film-canisters_ end, take note of the last container number.
+       * Then, scroll to where the film canisters end, compare the previous number to the last film canister 
+         number. If the last film canister number is greater than the last non-film-canister number, use the 
+         number that follows the film canister number; if the non-film-canister number is still greater than the 
+           last film canister number, use the number that follows the non-film-canister number.
+* Small Cans / Boxed Cans
+  * If can fits in a box, the film can **does not** get a container label - the **box** receives a container label 
+    and the can is assigned a CMS number.
+
+* Duplicating existing can labels:
+  * Use the barcode duplicator to create a new barcode label if an item must be rehoused to a new can.
+
+* Film leader
+  * Using the footage counter to measure your leader, apply 10ft of leader to head and tail of each film.
+  * In marker, hand-write the items’ CMS ID number on the head and tail leader of each film. Example: **CMS# 123456		HEAD**
+
+## Workstation Layout & Specifications
+* 4 stations
+* 
+
+
+
+
+
 
 
 
