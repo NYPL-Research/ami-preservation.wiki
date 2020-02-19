@@ -19,8 +19,25 @@ Proposed schedule: film assessment and rehousing (note that this does not includ
 |July - December 2019 (Quarter 6, Quarter 7)| Film Assessment and rehousing underway (~3,750 items) | MPC, Havemeyer-King, SFP |
 |January - June 2020 (Quarter 8, Quarter 9) | Magnetic/Optical formats Finalize and ship vendor batches (~8,461 items) Receive digitized assets, perform quality control, stage for repository ingest Schedule return of original media | Hunter, Holte, MPC, Havemeyer-King 
 
+#CMS Film Assessment Layout
 
+##Film metadata comparison worksheet
 
+See linked spreadsheet: https://docs.google.com/spreadsheets/d/1q_J_G1Wn5hz_2ANg4oefAXHzo_d4zzz_3amsDhUK4Xo/edit?usp=sharing 
+
+## Condition vocabulary / criteria
+Condition terms
+* AD level
+* Shrinkage level
+* Splices
+* Scratches
+* Fading
+* Distortion (brittleness, warpage)
+* Film stocks (tally)   
+
+Scale
+* “None / Minor / Moderate / Severe” = 0 / 1 / 2 / 3 
+*  See “Splices” below for details about scale for number of splices.
 
 # Assessment Overview
 
@@ -29,14 +46,13 @@ To meet the requirements of the proposed assessment, our team aims to assess 3,7
 **3,750 / 6mo period
 625/mo
 9.63/day per person (28.9 per day total)
-4.815 hrs total of inspection activity per day per person @ 30min / object max.
-**
+4.815 hrs total of inspection activity per day per person @ 30min / object max.**
 
 ## Collection Priorities:
 
 * 2018 - 2019: DAN Film
 
-SFP’s “AMI Master Spreadsheet” for items moved to LSC from DAN / LPA:
+**SFP’s “AMI Master Spreadsheet” for items moved to LSC from DAN / LPA:**
 https://docs.google.com/spreadsheets/d/1bjHwsxqOodHtC-WPd4rnmFtCaTyvCVn9XoeKuUIDIOM/edit#gid=1609674569 
 
 ## Movement & Staging
@@ -48,21 +64,28 @@ https://docs.google.com/spreadsheets/d/1bjHwsxqOodHtC-WPd4rnmFtCaTyvCVn9XoeKuUID
 
 ## Assessment Procedures Quick Reference List
 
-1 Pull a selection of film containers from staging area to assess and bring to workstation
-2 Prepare a takeup reel and core for the size film you will assess.
-3 Each film will have a CMS ID. In CMS, navigate to film layout and search for the CMS ID of the film you will assess.
-Add 10 ft of leader to first portion of film encountered (may be head or tail) - try to determine if head or tail. Match perforations.
-Label leader according to specifications (CMS ID [large space] HEAD / TAIL)
-If film is safe to inspect with a footage counter, prepare the footage counter and begin inspecting the film.
-Enter inspection data to the layout while doing inspection. Complete ALL fields that are applicable. Ask for help with any unfamiliar fields or information. Do not guess. Correct any incorrect data entered by other staff (titles, format, etc).
-IMPORTANT: Select the “Inspected” checkbox when finished.
-Add leader to end of roll (may be head or tail), label accordingly. 
-If wind is not flat, re-wind to obtain a flat roll (unless film is so fragile that more winding may damage the roll or take an excessive amount of time/effort).
-Double check your data entry and move on to the next film.
-When a container is complete (all items are assesed within container): If Record Carton, add a yellow dot sticker to the bottom left corner of the front of the box; if film cannister, add yellow dot sticker to left of container barcode.
-Conduct a search for all items inspected by you on the date you are working - do a final check to make sure no data is missing. (How to: Ctrl+F, select the “inspected” checkbox in Find mode, enter your username in the ‘inspectedBy’ field, hit Return)
-Bring boxes to designated ‘completed films’ storage area.
-Update container location in AMI Master spreadsheet.
+1. Pull a selection of film containers from staging area to assess and bring to workstation
+2. Prepare a takeup reel and core for the size film you will assess.
+3. Each film will have a CMS ID. In CMS, navigate to film layout and search for the CMS ID of the film you will 
+   assess.
+4. Add 10 ft of leader to first portion of film encountered (may be head or tail) - try to determine if head or 
+   tail. Match perforations.
+5. Label leader according to specifications (CMS ID [large space] HEAD / TAIL)
+6. If film is safe to inspect with a footage counter, prepare the footage counter and begin inspecting the film.
+7. Enter inspection data to the layout while doing inspection. **Complete ALL fields that are applicable. Ask for help with any unfamiliar fields or information. Do not guess. Correct any incorrect data entered by other staff (titles, format, etc).**
+8.**IMPORTANT: Select the “Inspected” checkbox when finished.**
+9. Add leader to end of roll (may be head or tail), label accordingly. 
+10.If wind is not flat, re-wind to obtain a flat roll (unless film is so fragile that more winding may damage the 
+  roll or take an excessive amount of time/effort).
+11.Double check your data entry and move on to the next film.
+12.When a container is complete (all items are assesed within container): If Record Carton, add a yellow dot 
+   sticker to the bottom left corner of the front of the box; if film cannister, add yellow dot sticker to left of 
+   container barcode.
+13. Conduct a search for all items inspected by you on the date you are working - do a final check to make sure no 
+    data is missing. (How to: Ctrl+F, select the “inspected” checkbox in Find mode, enter your username in the 
+    ‘inspectedBy’ field, hit Return)
+14. Bring boxes to designated ‘completed films’ storage area.
+15. Update container location in AMI Master spreadsheet. [AMI Master spreadsheet](https://docs.google.com/spreadsheets/d/1bjHwsxqOodHtC-WPd4rnmFtCaTyvCVn9XoeKuUIDIOM/edit#gid=150562387)
  
 
 
