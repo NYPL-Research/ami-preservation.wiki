@@ -48,9 +48,19 @@ Using Find/Replace (with the "search using regular expressions" option turned ON
 
 ## Pre-Shipping Administrative Duties
 
+* Contact procurement about shipping arrangement and coordination
+* Request a quote with destination, number of pallets, and preferred dates along with loading dock info from 2-3 shipping vendors (minimum two quotes) 
+* Shipping vendor provides feedback along with quote 
+* Review budget to see what the available funding will cover 
+* Create new email for selected shipper including info about the shipment and their quote for procurement purposes 
+* Follow up with procurement request 
+* Submit requisition to purchasing 
+
 * Metadata inventory is sent to vendors so they can import into their system (can also happen earlier)
 * Shipment doc is created for day-of-shipment (signed upon delivery & receipt of shipment)
+* Creative tentative appointment for shipping date 
 * Obtain Property Pass
+
 * Shippers arrive & pick up media
 * Provide security with Property Pass; arrange for loading dock assistance for estimated time of delivery.
 
