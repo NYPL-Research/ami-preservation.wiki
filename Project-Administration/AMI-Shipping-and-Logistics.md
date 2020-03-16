@@ -60,9 +60,13 @@ Using Find/Replace (with the "search using regular expressions" option turned ON
 * Shipment doc is created for day-of-shipment (signed upon delivery & receipt of shipment)
 * Creative tentative appointment for shipping date 
 * Obtain Property Pass
+* Provide security with Property Pass; arrange for loading dock assistance for estimated time of delivery.
+
+## Shipping
 
 * Shippers arrive & pick up media
-* Provide security with Property Pass; arrange for loading dock assistance for estimated time of delivery.
+* Monitor shipping and receiving of materials 
+* Sign-off on shipment once shipping/ receiving is complete 
 
 ## Return Shipment Procedures
 Arrange for return of media…(insert workflow items here)
