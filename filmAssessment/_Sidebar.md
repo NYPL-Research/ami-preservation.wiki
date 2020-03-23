@@ -1,7 +1,8 @@
 [**HOME**](Home)
 
-* [Project Administration](Project-Administration)
-* [In-House Digitization](NYPL-AMI-Lab)
-* [Contract Digitization](Contract-Digitization)
-* [Quality Control](Quality-Control)
-* [PAMI Tools & Resources](Resources)
+* [Project Administration](project-admin)
+* [In-House Digitization](ami-labs)
+* [Contract Digitization](contract-digitization)
+* [Quality Control](quality-control)
+* [Film Assessment](film-assessment)
+* [PAMI Tools & Resources](resources)
