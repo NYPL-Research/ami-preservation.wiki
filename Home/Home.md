@@ -6,6 +6,4 @@ The Audio and Moving Image Preservation Unit is part of the Digital Collections 
 * [In-House Digitization](ami-labels)
 * [Contract Digitization](contractDigitization)
 * [Quality Control](qualityControl)
-  * [In-house deliverables](Inhouse-QC)
-  * [Vendor deliverables](Vendor-project-QC)
-* [PAMI Tools & Resources](Resources)
+* [PAMI Tools & Resources](resources)
