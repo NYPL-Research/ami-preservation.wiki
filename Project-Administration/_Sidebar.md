@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**Quality Control**](Quality-Control)
+[**HOME**](Home)
 
 * [Project Administration](Project-Administration)
 * [In-House Digitization](NYPL-AMI-Lab)
