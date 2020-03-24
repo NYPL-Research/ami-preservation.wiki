@@ -36,7 +36,7 @@ MPC/MPA emails procurement staff, describing the proposed timeline, shipper info
 * Boxes are migrated following coordination with SFP:
   * See [Project Workflow instructions](project-workflow) for information regarding box check-out.
 * Shipping document is created; MPC/MPA, Shipper, and Vendor sign document upon pick-up / delivery.
-  * [Shipping Document Template](https://drive.google.com/open?id=1mu33cZFtWaxv5KWWIdY1u6iY2a2tHB_YHQ_iJ7kb8L4)
+  * [Shipping Document Template]<https://drive.google.com/open?id=1mu33cZFtWaxv5KWWIdY1u6iY2a2tHB_YHQ_iJ7kb8L4>
 * MPC obtains property pass from Registrar
 * **IF SHIPPING TO MULTIPLE VENDORS:** Print paper signs with the destination city tape to top of each pallet to distinguish multiple shipments to different vendors.
 * Shippers arrive & pick up media
