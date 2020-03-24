@@ -17,12 +17,19 @@
   * Contains:
 
 # Project tracking
+## [PAMI Database](pami-database)
+* The PAMI Database is used to establish project IDs, track deliverables, and generate statistics and metadata for AMI digitization projects.
+
 ## Vendor Shipments
 * Upon arrival, all deliverables (hard drive or network-based shipments) are logged in the [AMI Vendor Project Tracking sheet](https://docs.google.com/spreadsheets/d/1ZeF6vGE1TqLnKaNjZFSIvjyKhYBt38nBcZDHyD_saPo/edit#gid=1908905860) document.
 
 ## Trello
-* [Trello](https://trello.com/nyplamipreservationlabs) is used to track progress on both in-house and vendor work order QC and Ingest progress.
-* [DESCRIBE / LINK TO TRELLO WORKFLOW]
+[Trello](https://trello.com/nyplamipreservationlabs) cards are used to manage digitization and quality control of in-house and vendor work orders.
+* Boards:
+  * [NYPL AMI Labs](https://trello.com/b/cbbd5QgE/nypl-ami-labs)
+  * [NYPL AMI Quality Control and Ingest](https://trello.com/b/CBLrQvG1/nypl-ami-quality-control-and-ingest)
+  * [NYPL AMI Vendor Labs](https://trello.com/b/F57dfPzd/nypl-ami-vendor-labs)
+
 
 ## Google Drive
 * AMI Google Team Drive is used for storing and sharing internal documents related to AMI work (specific folders are shared as needed with staff).
