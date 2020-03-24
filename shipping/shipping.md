@@ -35,11 +35,12 @@ MPC/MPA emails procurement staff, describing the proposed timeline, shipper info
 ## Shipping
 * Boxes are migrated following coordination with SFP:
   * See [Project Workflow instructions](project-workflow) for information regarding box check-out.
-* Shipping document is created from [template](https://drive.google.com/open?id=1mu33cZFtWaxv5KWWIdY1u6iY2a2tHB_YHQ_iJ7kb8L4) ; MPC/MPA, Shipper, and Vendor sign document upon pick-up / delivery.
 * MPC obtains property pass from Registrar
+  * Property pass is given to security upon shipment (whenever collection materials leave the building).
+* Shipping document is created: [Shipping Document Template](https://drive.google.com/open?id=1mu33cZFtWaxv5KWWIdY1u6iY2a2tHB_YHQ_iJ7kb8L4)
+  * MPC/MPA, Shipper, and Vendor sign document upon pick-up / delivery.
 * **IF SHIPPING TO MULTIPLE VENDORS:** Print paper signs with the destination city tape to top of each pallet to distinguish multiple shipments to different vendors.
-* Shippers arrive & pick up media
-* Shippers and digitization vendors sign-off on shipping document once shipping / receiving is complete, document is emailed to MPC/MPA as a pdf attachment.
+* Shippers arrive, wrap, and take pallets.
 
 ## Return Shipment Procedures
 * MPC/MPA contacts digitization vendor to confirm new shipping dates and pallet count.
@@ -47,11 +48,11 @@ MPC/MPA emails procurement staff, describing the proposed timeline, shipper info
 * Boxes are checked-in upon arrival or before migration back to SFP staff.
   * (See [Project Workflow instructions](project-workflow)) for information regarding box check-in.
 
-### Considerations:
+## Considerations:
 * A4 & Clancy have off-site storage for layovers
 * Balance LSC storage capacities with incoming and outgoing timelines for all projects
 
-### Truck and Dock Requirements:
+## Truck and Dock Requirements:
 * Truck must be climate controlled
 * Pallets must not be stacked or dismantled; pallets must be wrapped by shipper
 * Delivery must take place MON-WED or FRI, between 8am-5pm (deliveries not accepted SAT/SUN or any day after 5pm)
