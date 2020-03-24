@@ -48,11 +48,11 @@ MPC/MPA emails procurement staff, describing the proposed timeline, shipper info
 * Boxes are checked-in upon arrival or before migration back to SFP staff.
   * (See [Project Workflow instructions](project-workflow)) for information regarding box check-in.
 
-## Considerations:
+## Considerations
 * A4 & Clancy have off-site storage for layovers
 * Balance LSC storage capacities with incoming and outgoing timelines for all projects
 
-## Truck and Dock Requirements:
+## Truck and Dock Requirements
 * Truck must be climate controlled
 * Pallets must not be stacked or dismantled; pallets must be wrapped by shipper
 * Delivery must take place MON-WED or FRI, between 8am-5pm (deliveries not accepted SAT/SUN or any day after 5pm)
