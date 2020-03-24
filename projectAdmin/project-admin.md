@@ -30,7 +30,6 @@
   * [NYPL AMI Quality Control and Ingest](https://trello.com/b/CBLrQvG1/nypl-ami-quality-control-and-ingest)
   * [NYPL AMI Vendor Labs](https://trello.com/b/F57dfPzd/nypl-ami-vendor-labs)
 
-
 ## Google Drive
 * AMI Google Team Drive is used for storing and sharing internal documents related to AMI work (specific folders are shared as needed with staff).
 
