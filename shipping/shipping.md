@@ -1,4 +1,4 @@
-# AMI Pre-digitization inventory, shipping, & logistics
+# AMI Shipping
 
 ## Pre-Shipping Administrative Duties
 * PAMI Manager creates an estimate of the number of items the budget will cover.
@@ -27,11 +27,26 @@ MPC/MPA emails procurement staff, describing the proposed timeline, shipper info
   * Pdf: shipping vendor inquiry email
   * Pdf: shipping vendor quote
   * Pdf: finalized agreement email (statement of work)
-
 * Procurement form is completed by MPC
 * Requisition is entered into workday by MPC
 * MPC/MPA confirms shipper arrival times week-of for pickup and drop-off
 * MPC/MPA confirms that invoices have been paid following completion of shipment
+
+## Shipping
+* Boxes are migrated following coordination with SFP:
+  * See [Project Workflow instructions](project-workflow) for information regarding box check-out.
+* Shipping document is created; MPC/MPA, Shipper, and Vendor sign document upon pick-up / delivery.
+  * [Shipping Document Template]
+* MPC obtains property pass from Registrar
+* **IF SHIPPING TO MULTIPLE VENDORS:** Print paper signs with the destination city tape to top of each pallet to distinguish multiple shipments to different vendors.
+* Shippers arrive & pick up media
+* Shippers and digitization vendors sign-off on shipping document once shipping / receiving is complete, document is emailed to MPC/MPA as a pdf attachment.
+
+## Return Shipment Procedures
+* MPC/MPA contacts digitization vendor to confirm new shipping dates and pallet count.
+* (follow above workflow for shipping procedures)
+* Boxes are checked-in upon arrival or before migration back to SFP staff.
+  * (See [Project Workflow instructions](project-workflow)) for information regarding box check-in.
 
 ### Considerations:
 * A4 & Clancy have off-site storage for layovers
@@ -44,14 +59,6 @@ MPC/MPA emails procurement staff, describing the proposed timeline, shipper info
 * "Straight truck" required, no more than 27" off ground (dock ceiling is short)
 * Lift gate required, ideally ~94" x 70" ("tractor trailer" or “gesticulating” lift gates are preferred to accommodate the incline of the dock floor.
 * Dock is 29" high from the ground, and only 19.5 ft long; outside of loading dock is a steep incline - short truck required.
-
-## Shipping
-* Shippers arrive & pick up media
-* Shippers and digitization vendors sign-off on shipping document once shipping / receiving is complete, document is emailed to MPC/MPA as a pdf attachment.
-
-## Return Shipment Procedures
-* MPC/MPA contacts digitization vendor to confirm new shipping dates and pallet count.
-* (follow above workflow for shipping procedures)
 
 ## Shipping Vendor Info
 (tbd)
