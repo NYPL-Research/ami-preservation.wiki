@@ -1,3 +1,4 @@
+# Project Implementation
 ## Creation of Vendor Project Worksheet:
 * Creates a copy of the Vendor Project Worksheet Template:
   * [20##_###_keyword_###_metadataInventory_DATE - TEMPLATE](https://docs.google.com/spreadsheets/d/1IaWGYeKfHa6YcWiHXGkfQ1wMFL8oqu6SmpeKbPMjZV4/edit?usp=sharing)
@@ -30,7 +31,7 @@ CMS exports often contain characters and values which are incompatible with JSON
 ### Media Inventory & Physical Preparation
 * Box Check-Out:
   * The template for the box check-out sheet is included in the Vendor Project Worksheet template. When you import the CMS batch export data, the 'box-barcode-list' tab in that sheet should be autopopulated using the values from the 'metadataInventory' tab. Do not alter the locked sheets.
-  * the 'box-check-out' and 'box-check-in' tabs are pre-filled with formulas that should pull the box barcodes from the autopopulated list. The check-out/in sheets may need to have rows added to them in order to accommodate the actual number of boxes that exist in the project. To do this, 'add rows' and drag drag formulas in columns A & B down to the last row, so that all formulas are working properly for all rows. Test by entering in valid and invalid barcodes into the column.
+  * the 'box-check-out' and 'box-check-in' tabs are pre-filled with formulas that should pull the box barcodes from the auto-populated list. The check-out/in sheets may need to have rows added to them in order to accommodate the actual number of boxes that exist in the project. To do this, 'add rows' and drag drag formulas in columns A & B down to the last row, so that all formulas are working properly for all rows. Test by entering in valid and invalid barcodes into the column.
   * Boxes are pulled by SFP team & PAMI staff by staging boxes on carts to prepare for movement.
   * Once a cart is full and ready to move, PAMI Media Preservation Coordinator or Assistant scans box barcodes into the prepared Box Check-Out sheet - before they are moved to LSC room 306. The check-out sheet confirms that the scanned barcode matches the list of barcodes that is expected from the finalized Metadata Inventory in the Vendor Project Worksheet. If any discrepancies occur, box barcodes must be checked against the metadataInventory spreadsheet tab.
 * Boxes on carts are brought to LSC room 306 and palletized; wrapp 2 with plastic if possible to give shippers a head start;
@@ -43,3 +44,25 @@ CMS exports often contain characters and values which are incompatible with JSON
 
 ## Shipping Coordination
 See [Shipping](shipping).
+
+## Quality Control
+See [Quality Control workflow documentation](quality-control)
+
+# Project Close-Out
+## Project Summaries
+* Compiling Manifests & Reports
+
+### Capture Issue Review
+* **Capture Issues:** Find & delete the following characters in the vendor's DNC reports & HDmanifests
+  - vertical tab ```\v```
+  - tab ```\t```
+  - carriage return ```\r```
+  - new line [similar to carriage return but they both appeared separately] ```\n```
+
+* Separate the items by original project fund (pami work orders should at a minimum be separated by project fund). Example: Slifka, Mellon. No need to separate by unit or research center.
+* Manager will forward the DNC list separately, and you can review to identify what should be sent to PAMI. Manager will pull objects and box-up according to project fund. On return, media goes back into they're original boxes.
+* For PAMI metadata, pull  item records from the original metadata inventory from initial project and create internal db records (remembering to change the cms project code).
+  CMS:
+  * CMS project code: PAMI
+  * CMS title / description: DNC - [fund name]....EXAMPLE: dnc - mellon
+  CMS batch #:... next available sequential ## (can we put a placeholder in PAMI work orders until this is ready?)
