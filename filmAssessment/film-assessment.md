@@ -48,33 +48,33 @@ Scale
 ## Assessment Procedures Quick Reference List
 
 1. Pull a small selection of film containers from staging area to assess and bring to workstation
-2. Prepare a takeup reel and core for the size film you will assess.
+2. Prepare a take-up reel and core for the size film you will assess
 3. Each film will have a CMS ID. In CMS, navigate to film layout and search for the CMS ID of the film you will
-   assess.
+   assess
 4. Add 10 ft of leader to first portion of film encountered (may be head or tail) - try to determine if head or
-   tail. Match perforations.
+   tail. Match perforations
 5. Label leader according to specifications (CMS ID [large space] HEAD / TAIL)
-6. If film is safe to inspect with a footage counter, prepare the footage counter and begin inspecting the film.
-7. Enter inspection data to the layout while doing inspection. **Complete ALL fields that are applicable. Ask for help with any unfamiliar fields or information. Do not guess. Correct any incorrect data entered by other staff (titles, format, etc).**
-8.**IMPORTANT: Select the “Inspected” checkbox when finished.**
-9. Add leader to end of roll (may be head or tail), label accordingly.
+6. If film is safe to inspect with a footage counter, prepare the footage counter and begin inspecting the film
+7. Enter inspection data into the layout while doing inspection. **Complete ALL fields that are applicable. Ask for help with any unfamiliar fields or information. Do not guess. Correct any incorrect data entered by other staff (titles, format, etc)**
+8.**IMPORTANT: Select the “Inspected” checkbox when finished**
+9. Add leader to end of roll (may be head or tail), label accordingly
 10.If wind is not flat, re-wind to obtain a flat roll (unless film is so fragile that more winding may damage the
-  roll or take an excessive amount of time/effort).
-11.Double check your data entry and move on to the next film.
-12.When a container is complete (all items are assesed within container): If Record Carton, add a yellow dot
-   sticker to the bottom left corner of the front of the box; if film cannister, add yellow dot sticker to left of
-   container barcode.
+  roll or take an excessive amount of time/effort)
+11.Double check your data entry and move on to the next film
+12.When a container is complete (all items are assessed within container): If Record Carton, add a yellow dot
+   sticker to the bottom left corner of the front of the box; if film canister, add yellow dot sticker to left of
+   container barcode
 13. Conduct a search for all items inspected by you on the date you are working - do a final check to make sure no
     data is missing. (How to: Ctrl+F, select the “inspected” checkbox in Find mode, enter your username in the
-    ‘inspectedBy’ field, hit Return)
-14. Bring boxes to designated ‘completed films’ storage area.
+    ‘inspectedBy’ field, hit Return
+14. Bring boxes to designated ‘completed films’ storage area
 15. Update container location in AMI Master spreadsheet. [AMI Master spreadsheet](https://docs.google.com/spreadsheets/d/1bjHwsxqOodHtC-WPd4rnmFtCaTyvCVn9XoeKuUIDIOM/edit#gid=150562387)
 
 ## Movement & Staging
 * Migration from Special Formats Processing to PAMI Film Assessment Staging
-   * Boxes of film that are inventoried and ready to inspect are brought to room 306 from the 2nd floor vault each week, or as needed to maintain constant workflow.
-   * Assessment staff migrate only the number of boxes they can assess within a reasonable amount of time (1-2 days), to limit the number of items that are in transit (i.e. not identified in a specific building location in CMS).
-   * Inspected films are placed on designated shelves in 306 or returned to the area in 210 that is designated for assessed film (this location may be updated on a monthly bases as vault as per vault space needs).
+   * Boxes of film that are inventoried and ready to inspect are brought to room 306 from the 2nd floor vault each week, or as needed to maintain constant workflow
+   * Assessment staff migrate only the number of boxes they can assess within a reasonable amount of time (1-2 days), to limit the number of items that are in transit (i.e. not identified in a specific building location in CMS)
+   * Inspected films are placed on designated shelves in 306 or returned to the area in 210 that is designated for assessed film (this location may be updated on a monthly bases as vault as per vault space needs)
    
 ## Inventory & Inspection Procedures
 
@@ -86,13 +86,13 @@ Scale
 
 ### Definitions
 
-* **Container label**: the rectangular archival / NYPL label applied to either Record Carton boxes or Film Canisters (when a film can does not fit into an archival box).
-* **CMS label**: label or ID number applied or written on individual items /cans of film, and to film leader heads and tails.
+* **Container label**: the rectangular archival / NYPL label applied to either Record Carton boxes or Film Canisters (when a film can does not fit into an archival box)
+* **CMS label**: label or ID number applied or written on individual items /cans of film, and to film leader heads and tails
 
 ### Film Staging
 
-* Pre-inventoried film will be placed by SFP on **Row 46, shelves 1796-1802** of the 2nd floor vault.
-* Assessed film, ready for ReCAP (or destination TBD) will be staged in the 306 cage until further notice.
+* Pre-inventoried film will be placed by SFP on **Row 46, shelves 1796-1802** of the 2nd floor vault
+* Assessed film, ready for ReCAP (or destination TBD) will be staged in the 306 cage until further notice
 
 ### Film Assessment Overview
 
@@ -107,14 +107,14 @@ Non-inventoried items
 * Complete all bibliographic / standard CMS inventory fields
 * Switch to CMS **film layout** (navigate to the item record you were working on…)
 * Inspect film on rewind bench and complete all Film Assessment fields
-  * Add 10ft of leader to head & tail, label leader “head” or “tail” with CMS ID #.
+  * Add 10ft of leader to head & tail, label leader “head” or “tail” with CMS ID #
     * If leader is already present, is in good condition, and is at least 10ft long each at head and/or tail,
       existing leader may be used for labeling with CMS# - no additional leader is necessary.
   * Assess condition and make repairs as necessary
   * Identify film element type & provide notes when standard fields are not sufficient
-  * Wind onto core and leave film wound opposite from original orientation.
-* Apply a yellow “dot” sticker to the bottom left corner of an RC or to the left of the barcode on a film canister spine.
-* Place film can / box of film on “Completed Films” shelves in 306 cage when finished.
+  * Wind onto core and leave film wound opposite from original orientation
+* Apply a yellow “dot” sticker to the bottom left corner of an RC or to the left of the barcode on a film canister spine
+* Place film can / box of film on “Completed Films” shelves in 306 cage when finished
 
 Inventoried Items
 
@@ -127,13 +127,13 @@ Inventoried Items
   * Add 10ft of leader to head & tail
   * Assess condition and make repairs as necessary
   * Identify film element type & provide Notes when standard fields are not sufficient
-* Apply a yellow “dot” sticker to the bottom left corner of an RC or to the left of the barcode on a film canister spine.
-* Place film on “Completed Films” shelf in 306 cage when finished.
+* Apply a yellow “dot” sticker to the bottom left corner of an RC or to the left of the barcode on a film canister spine
+* Place film on “Completed Films” shelf in 306 cage when finished
 
 ### Inspection Criteria & Guidelines
 
 * Shrinkage measurement:
-  * Measure at Head, Middle, and Tail, and enter the average of the three measurements into CMS.
+  * Measure at Head, Middle, and Tail, and enter the average of the three measurements into CMS
 * Splices:
   * Condition - Splices:
     * 0: no splices
@@ -216,4 +216,13 @@ Inventoried Items
 
 ## Workstation Layout & Specifications
 * 4 stations
-*
+* Film inspection / makeup tables:
+  * 28” x 60” table
+  * 38” between the inside of each rewind, set 1” from edge of table
+
+## Evaluation / Prioritization Criteria
+
+## Resources
+Stock-base chart: https://www.loc.gov/rr/mopic/avprot/audmav.html 
+
+
